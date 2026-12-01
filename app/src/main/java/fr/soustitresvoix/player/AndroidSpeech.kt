@@ -416,7 +416,7 @@ class AndroidSpeech(
                 preparationStatus = "Accélération refusée par le moteur ; mode confort conservé"
             }
             val params = Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, preferences.voiceVolume) }
-            arm(id, (text.length * 180.0 / activeBaseRate + 15_000).toLong())
+            arm(id, (spokenWeightMs(text) / activeBaseRate + 15_000).toLong())
             if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, params, id) == TextToSpeech.ERROR) finish(id, "phrase refusée")
         } catch (_: RuntimeException) { finish(id, "transmission au moteur impossible") }
     }
@@ -636,7 +636,28 @@ class AndroidSpeech(
     }
     private fun arm(id: String, ms: Long) {
         watchdog?.let { main.removeCallbacks(it) }
-        watchdog = Runnable { finish(id, "délai de sécurité dépassé") }.also { main.postDelayed(it, ms.coerceIn(15_000, 180_000)) }
+        watchdog = Runnable { finish(id, "délai de sécurité dépassé") }.also { main.postDelayed(it, ms.coerceIn(15_000, 300_000)) }
+    }
+    /** Safety bound for live synthesis. Digits are read as numbers and symbols or
+     * emoji as whole words, so they weigh more than letters; a slow voice must
+     * not be cut in the middle of an unusual but legitimate phrase. */
+    private fun spokenWeightMs(text: String): Double {
+        var weight = 0.0
+        var index = 0
+        while (index < text.length) {
+            val codePoint = text.codePointAt(index)
+            weight += when {
+                Character.isLetter(codePoint) -> 180.0
+                Character.isDigit(codePoint) -> 450.0
+                Character.isWhitespace(codePoint) -> 60.0
+                Character.getType(codePoint).let { it == Character.OTHER_PUNCTUATION.toInt() ||
+                    it == Character.DASH_PUNCTUATION.toInt() || it == Character.START_PUNCTUATION.toInt() ||
+                    it == Character.END_PUNCTUATION.toInt() } -> 120.0
+                else -> 1_500.0
+            }
+            index += Character.charCount(codePoint)
+        }
+        return weight
     }
     private fun releaseAudio() { val mp = audio; audio = null; runCatching { mp?.release() } }
     private fun cancelVoiceLookup() {

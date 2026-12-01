@@ -193,6 +193,46 @@ class NarrationMachine(private val maxPendingChars: Int = 24_000) {
         recoveryHold = true
     }
 
+    /** Source identities still owed to the listener, in speaking order. */
+    fun unfinishedIdentities(): List<String> = buildList {
+        current?.takeIf { !it.preview || it.job.occurrenceId != null }?.job?.occurrenceId?.let(::add)
+        replayQueue.mapNotNullTo(this) { it.occurrenceId }
+        queue.mapNotNullTo(this) { it.occurrenceId }
+        recoverable.mapNotNullTo(this) { it.occurrenceId }
+    }.distinct()
+
+    /**
+     * After an owner reset (timing correction, exclusion change), re-admit whole
+     * occurrences that were still owed. They wait for Play, hold the picture and
+     * are spoken before any later boundary; identities stay authoritative, so a
+     * current cue dispatched again is not queued twice.
+     */
+    fun readmitUnfinished(items: List<Pair<String, String>>): List<Effect> = event {
+        if (!enabled || mode == Mode.CONTINUOUS || items.isEmpty()) return@event
+        val pending = unfinishedIdentities().toSet()
+        val missing = items.filterNot { (identity, _) ->
+            identity in pending || ledger.entry(identity)?.lastCompletedGeneration == ledger.currentGeneration
+        }.distinctBy { it.first }
+        if (missing.isEmpty()) return@event
+        if (missing.size > 100_000 || missing.any { (identity, text) -> identity.isBlank() || text.isBlank() } ||
+            missing.sumOf { it.second.length.toLong() } + recoverableChars > MAX_RECOVERABLE_CHARS) {
+            cancelPlaybackIntent()
+            interrupt(keep = true)
+            effects += Effect.Message("Les répliques en attente n’ont pas pu être conservées. Retrouve-les dans le bilan de vocalisation.", true)
+            return@event
+        }
+        for ((identity, text) in missing) {
+            ledger.register(NarrationLedger.Occurrence(identity))
+            ledger.queued(identity)
+            seenOccurrenceIds.add(identity)
+            for (job in jobsFor(identity, text, SpeechTools.segments(text, languageTag))) {
+                recoverable.addLast(job)
+                recoverableChars += job.text.length
+            }
+        }
+        recoveryHold = true
+    }
+
     /** Explicit recovery uses text re-resolved by the owner from the selected source track. */
     fun replayOccurrence(identity: String, text: String): List<Effect> = replayOccurrences(listOf(identity to text))
 
@@ -386,8 +426,22 @@ class NarrationMachine(private val maxPendingChars: Int = 24_000) {
         }
         if (running.preview) startNextReplay()
     }
+    /** A voice may refuse a segment made only of punctuation or symbols ("...", "♪").
+     * Such a refusal loses no word, so it must not block every later Play. */
+    fun failureIsUnspeakable(id: String): Boolean = current?.takeIf { it.id == id && !it.preview }
+        ?.job?.text?.none { it.isLetterOrDigit() } == true
+
     fun speechFailed(id: String, detail: String): List<Effect> = event {
         if (current?.id != id) return@event
+        if (failureIsUnspeakable(id)) {
+            val job = checkNotNull(current).job
+            current = null
+            job.occurrenceId?.let {
+                ledger.segmentCompleted(it, job.segmentOrdinal, job.segmentCount)
+                if (job.segmentOrdinal + 1 == job.segmentCount) ledger.completed(it)
+            }
+            return@event
+        }
         val occurrence = current?.job?.occurrenceId
         cancelPlaybackIntent(); interrupt(keep = true)
         occurrence?.let(ledger::error)

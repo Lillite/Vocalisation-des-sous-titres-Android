@@ -103,12 +103,18 @@ class FullSubtitleIndexer(private val context: Context, private val dataSources:
         }
         val result = CueAheadIndex()
         var imageTrackFound = false
-        val factory = CueAheadFactory { track, cues -> ensureActive(); result.add(track, cues) }
-            .setOccurrenceListener { track, cues, origins -> ensureActive(); result.add(track, cues, origins) }
+        // The safety limits apply to the requested tracks only: many unused text
+        // tracks in the same file must not refuse a small selected track. Other
+        // tracks are not registered, so a cached partial index is never mistaken
+        // for their complete inventory.
+        fun wanted(track: String?) = tracks.isEmpty() || track in tracks
+        val factory = CueAheadFactory { track, cues -> ensureActive(); if (wanted(track)) result.add(track, cues) }
+            .setOccurrenceListener { track, cues, origins -> ensureActive(); if (wanted(track)) result.add(track, cues, origins) }
+            .setTrackFilter(tracks)
             .setTrackListener { track, format ->
                 if (format.sampleMimeType == MimeTypes.APPLICATION_MEDIA3_CUES) {
                     if (isBitmapSubtitle(format)) imageTrackFound = imageTrackFound || track == imageTrack
-                    else result.registerTextTrack(track)
+                    else if (wanted(track)) result.registerTextTrack(track)
                 }
             }
         if (imageTrack != null && onImage != null) factory.setImageListener(imageTrack) { ensureActive(); onImage(it) }
@@ -122,7 +128,7 @@ class FullSubtitleIndexer(private val context: Context, private val dataSources:
                 SubtitleParser.OutputOptions.allCues(), Consumer { ensureActive() })
             ensureActive()
             if (result.truncated || factory.truncated) throw IOException(TEXT_LIMIT)
-            if (media.subtitleMime == MimeTypes.APPLICATION_SUBRIP) SrtSourceIntegrity.check(file, result.count)
+            SrtSourceIntegrity.checkSidecar(file, media.subtitleMime, result.selected("external-subtitle").size)
             if (!result.hasTrack("external-subtitle")) throw IOException(TRACK_UNAVAILABLE)
             remember(result)
             progress(100); ensureActive(); return result

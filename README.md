@@ -2,15 +2,15 @@
 
 Lecteur Android conçu pour **vocaliser chaque occurrence textuelle distincte de la piste choisie** : dialogues, panneaux, chevauchements et répétitions réelles. Les modes Confort et Adaptatif laissent à la voix le temps de terminer. Une traduction indisponible provoque une attente explicite.
 
-**Version 1.1.1 — code 25.** Les [notes de version](docs/releases/1.1.1.md) décrivent les changements et les critères de validation ; le corps de la [release GitHub v1.1.1](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/tag/v1.1.1) est la référence pour les commits, exécutions, empreintes et fichiers de cette distribution. Le numéro stable ne constitue pas une certification de chaque modèle, codec, serveur ou accélérateur.
+**Version 1.1.2 — code 26.** Les [notes de version](docs/releases/1.1.2.md) décrivent les changements et les critères de validation ; le corps de la [release GitHub v1.1.2](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/tag/v1.1.2) est la référence pour les commits, exécutions, empreintes et fichiers de cette distribution. Le numéro stable ne constitue pas une certification de chaque modèle, codec, serveur ou accélérateur.
 
 [Guide utilisateur](docs/guide-utilisateur.md) · [Sources locales et réseau](docs/sources-medias.md) · [Modèles de traduction](docs/modeles-traduction.md) · [Documentation complète](docs/README.md) · [Développer](CONTRIBUTING.md) · [Validation](TESTING.md)
 
 ## Installer et commencer sur Android
 
-L’APK et son fichier `SHA256SUMS` se recherchent dans les assets de la [release v1.1.1](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/tag/v1.1.1). Vérifier les preuves et le certificat de la distribution avant installation. Une archive « Source code » n’est pas une application installable ; un APK absent des assets ou non signé avec le certificat durable n’est pas une distribution vérifiée.
+L’APK et son fichier `SHA256SUMS` se recherchent dans les assets de la [release v1.1.2](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/tag/v1.1.2). Vérifier les preuves et le certificat de la distribution avant installation. Une archive « Source code » n’est pas une application installable ; un APK absent des assets ou non signé avec le certificat durable n’est pas une distribution vérifiée.
 
-| Repère | Version 1.1.1 |
+| Repère | Version 1.1.2 |
 | --- | --- |
 | Android minimum | Android 8.0 — API 26 |
 | Identité d’installation | `fr.soustitresvoix.player.translation`, conservée depuis la série Traduction 0.4.0 |

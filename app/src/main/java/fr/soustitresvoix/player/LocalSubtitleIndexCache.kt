@@ -58,8 +58,10 @@ internal class LocalSubtitleIndexCache(private val directory: File) {
         require(attributes.fileKey() == after.fileKey() && attributes.size() == after.size() &&
             attributes.lastModifiedTime() == after.lastModifiedTime())
         val content = digest.digest().joinToString("") { "%02x".format(it) }
+        // The extraction rules belong to the identity: an index written by an
+        // earlier parser may lack occurrences a newer repair recovers.
         SpeechTools.key("local-subtitle-index-v1",
-            listOf(file.path, attributes.fileKey(), attributes.size(), attributes.lastModifiedTime(),
+            listOf(EXTRACTION_REVISION, androidx.media3.common.MediaLibraryInfo.VERSION_INT, file.path, attributes.fileKey(), attributes.size(), attributes.lastModifiedTime(),
                 media.subtitleMime, content).joinToString("\n"))
     }.getOrNull()
 
@@ -149,6 +151,8 @@ internal class LocalSubtitleIndexCache(private val directory: File) {
     private companion object {
         val lock = Any()
         const val FORMAT = 0x53564931
+        // Raise whenever subtitle repair, parsing or occurrence identities change.
+        const val EXTRACTION_REVISION = "extraction-2-subrip-webvtt-repair"
         const val MAX_BYTES = 64L * 1024 * 1024
     }
 }

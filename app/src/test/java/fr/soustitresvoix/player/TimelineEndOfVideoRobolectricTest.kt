@@ -165,6 +165,53 @@ class TimelineEndOfVideoRobolectricTest {
         }
     }
 
+    @Test fun largeEndDrainContinuesThroughComprehensionPausesBetweenPhrases() {
+        context.getSharedPreferences("player", Context.MODE_PRIVATE).edit().putInt("comprehensionPauseMs", 350).commit()
+        Fixture(manySubtitles()).use { fixture ->
+            fixture.timeline(SubtitleTimeline(globalOffsetMs = 60_000))
+            fixture.session.play(); fixture.at(0)
+            fixture.components.backend.endAt(28_000)
+            var guard = 0
+            while (fixture.session.machine.journalSnapshot().completedCount < 300) {
+                assertTrue("The end drain stopped after a comprehension pause", ++guard < 2000)
+                fixture.session.machine.snapshot().speakingId?.let(fixture.components.voice::complete)
+                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(400))
+            }
+            assertEquals(300, fixture.components.voice.requests.map { it.second }.distinct().size)
+        }
+    }
+
+    @Test fun timingCorrectionKeepsOccurrencesThatWereStillOwed() {
+        val subtitles = "1\n00:00:02,000 --> 00:00:02,600\nPremière réplique.\n\n2\n00:00:02,400 --> 00:00:02,700\nSeconde réplique.\n"
+        Fixture(subtitles).use { fixture ->
+            fixture.session.play(); fixture.at(0); fixture.at(2_500)
+            assertEquals(listOf("Première réplique."), fixture.components.voice.requests.map { it.second })
+            fixture.at(2_900)
+            // Applying a correction, even an unchanged one, starts a new pass.
+            fixture.timeline(SubtitleTimeline())
+            assertEquals(2, fixture.session.machine.unfinishedIdentities().size)
+            fixture.session.play(); fixture.at(2_900)
+            fixture.drain()
+            assertTrue(fixture.components.voice.requests.map { it.second }.contains("Seconde réplique."))
+            assertEquals(2, fixture.session.machine.journalSnapshot().completedCount)
+        }
+    }
+
+    @Test fun deliberateExclusionIsReportedApartAndDoesNotBlockConfirmedCoverage() {
+        context.getSharedPreferences("player", Context.MODE_PRIVATE).edit()
+            .putBoolean("integralReading", false).putBoolean("skipDescriptions", true).commit()
+        val subtitles = "1\n00:00:01,000 --> 00:00:02,000\n[musique]\n\n2\n00:00:03,000 --> 00:00:04,000\nBonjour.\n"
+        Fixture(subtitles).use { fixture ->
+            fixture.session.play(); fixture.at(0); fixture.at(1_500); fixture.at(3_500)
+            fixture.drain()
+            assertEquals(listOf("Bonjour."), fixture.components.voice.requests.map { it.second })
+            val report = fixture.features().report()
+            assertTrue(report, report.contains("1 exclues"))
+            assertTrue(report, report.contains("0 à rattraper"))
+            assertTrue(fixture.features().verifyNarrationEnd())
+        }
+    }
+
     private fun manySubtitles(): String {
         fun timestamp(milliseconds: Int) = String.format(java.util.Locale.ROOT, "00:00:%02d,%03d", milliseconds / 1000, milliseconds % 1000)
         return (0 until 300).joinToString("\n") { index ->

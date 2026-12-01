@@ -79,6 +79,22 @@ class PlayerPreferences(context: Context) {
     val filters get() = if (bool("integralReading", true)) fr.soustitresvoix.core.SpeechTools.Filters()
         else fr.soustitresvoix.core.SpeechTools.Filters(skipDescriptions,
             bool("skipSpeakers"), bool("skipSongs"), bool("skipNotes"))
+    /** Settings that decide whether every occurrence is read, in words for a message. */
+    fun coverageSummary(): String = buildString {
+        if (!narration) { append("vocalisation désactivée"); return@buildString }
+        append(if (bool("integralReading", true)) "Lecture intégrale activée" else "Lecture intégrale désactivée")
+        if (!bool("integralReading", true)) {
+            val exclusions = listOfNotNull("indications entre crochets".takeIf { skipDescriptions },
+                "noms de personnages".takeIf { bool("skipSpeakers") }, "chansons".takeIf { bool("skipSongs") },
+                "notes".takeIf { bool("skipNotes") })
+            append(if (exclusions.isEmpty()) ", aucune exclusion" else ", exclusions : ${exclusions.joinToString(", ")}")
+        }
+        append(", mode ").append(when (mode) {
+            fr.soustitresvoix.core.NarrationMachine.Mode.COMFORT -> "Confort"
+            fr.soustitresvoix.core.NarrationMachine.Mode.CONTINUOUS -> "Continu"
+            fr.soustitresvoix.core.NarrationMachine.Mode.ADAPTIVE -> "Adaptatif"
+        })
+    }
     /** Only user settings. Media locations, journal data and credentials never enter this snapshot. */
     fun settingsSnapshot(): Map<String, Any> = p.all.filterKeys { it in SETTINGS_KEYS }
         .mapNotNull { (key, value) -> value?.takeIf { it is Boolean || it is Int || it is Long || it is Float || it is String }?.let { key to it } }.toMap()

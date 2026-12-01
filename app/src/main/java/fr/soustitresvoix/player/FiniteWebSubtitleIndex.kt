@@ -196,11 +196,14 @@ internal class FiniteWebSubtitleIndex(
     private fun parseWebVtt(bytes: ByteArray, offsetUs: Long): List<Event> {
         // Reject undecodable text rather than turning broken bytes into a valid
         // replacement character in an index declared complete.
-        Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes))
-        val input = ParsableByteArray(bytes)
+        val decoded = Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes)).toString()
+        // Same lossless timing repair as local WebVTT files: a comma decimal or
+        // an arrow without spaces must not make a valid segment unverifiable.
+        val input = ParsableByteArray(fr.soustitresvoix.core.WebvttRepair.document(decoded).toByteArray(Charsets.UTF_8))
         WebvttParserUtil.validateWebvttHeaderLine(input)
         while (true) {
-            val header = input.readLine() ?: throw IOException(UNVERIFIED)
+            // A segment holding only its header has no cue to lose.
+            val header = input.readLine() ?: return emptyList()
             if (header.isEmpty()) break
             verified("-->" !in header)
             if (header.startsWith("X-TIMESTAMP-MAP")) {
@@ -224,7 +227,10 @@ internal class FiniteWebSubtitleIndex(
             input.position = before
             val info = WebvttCueParser.parseCue(input, emptyList()) ?: throw IOException(UNVERIFIED)
             val text = info.cue.text?.toString().orEmpty()
-            verified(input.position > before && text.isNotBlank() && info.endTimeUs > info.startTimeUs)
+            verified(input.position > before)
+            // A cue made only of markup or spaces carries no text to vocalise.
+            if (text.isBlank()) continue
+            verified(info.endTimeUs > info.startTimeUs)
             characters += text.length
             if (characters > 12_000_000 || result.size >= 100_000) throw IOException(LIMIT)
             result += Event(Math.addExact(info.startTimeUs, offsetUs), Math.addExact(info.endTimeUs, offsetUs), text)

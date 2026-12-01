@@ -1,8 +1,14 @@
 package fr.soustitresvoix.core
 
 object SubtitleText {
-    // Only known styling tags are removed; comparisons such as "a < b" survive.
-    private val html = Regex("</?(?:b|i|u|s|font|span|c(?:\\.[^ >]+)?|v|lang)(?:\\s+[^>]*)?>", RegexOption.IGNORE_CASE)
+    // Only well-formed styling tags are removed, on a single line. Literal text
+    // such as "a < b", "a<b et c>d", "<b nom>" or "<span>" stays readable.
+    private const val ATTRIBUTES = "(?:\\s+[A-Za-z][\\w-]*\\s*=\\s*(?:\"[^\"\\n]*\"|'[^'\\n]*'|[^\\s>\\n]+))+\\s*"
+    private val html = Regex(
+        "</?(?:b|i|u|s)>|<font$ATTRIBUTES>|</font>|<span$ATTRIBUTES>|</span>|<c(?:\\.[\\w.-]+)?>|</c>|" +
+            "<v(?:\\.[\\w.-]+)?(?:[ \\t][^<>\\n]*)?>|</v>|<lang[ \\t]+[A-Za-z][\\w-]*>|</lang>",
+        RegexOption.IGNORE_CASE
+    )
     private val breaks = Regex("<br\\s*/?>", RegexOption.IGNORE_CASE)
     // Escape literal closing delimiters: Android ICU is stricter than desktop Java.
     private val assOverride = Regex("\\{\\\\[^}]*\\}")

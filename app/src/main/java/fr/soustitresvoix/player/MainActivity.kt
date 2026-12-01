@@ -1006,7 +1006,7 @@ class MainActivity : ComponentActivity() {
         }
         add(SettingsSection.SOUND, "Résultat des commandes audio", "erreur refus validation volume", audioResult)
         check(SettingsSection.SUBTITLES, "Afficher aussi les sous-titres à l’écran", prefs.showSubtitles, "affichage texte visible") { prefs.showSubtitles = it }
-        add(SettingsSection.SUBTITLES, "Exclusions désactivées en Lecture intégrale", "filtres lecture intégrale indications", view = text("En Lecture intégrale, tous les textes sont conservés : les exclusions ci-dessous sont désactivées. Pour exclure volontairement certaines indications, décoche Lecture intégrale dans Synchronisation, puis choisis les exclusions souhaitées.", 16f))
+        add(SettingsSection.SUBTITLES, "Exclusions désactivées en Lecture intégrale", "filtres lecture intégrale indications", view = text("En Lecture intégrale, tous les textes sont conservés : les exclusions ci-dessous sont désactivées. Pour exclure volontairement certaines indications, décoche Lecture intégrale dans Synchronisation, puis choisis les exclusions souhaitées. Attention : sans Lecture intégrale, l’inventaire vérifié de la piste et le rattrapage automatique des répliques manquées sont aussi désactivés ; le bilan ne peut plus confirmer que tout a été lu.", 16f))
         check(SettingsSection.SUBTITLES, "Ne pas lire les indications entre crochets, par exemple [musique]", prefs.skipDescriptions,
             "filtre descriptions crochets bruit musique", enabled = { !prefs.bool("integralReading", true) }) { session.beforeSettingsChange(); prefs.skipDescriptions = it }
         numeric(SettingsSection.SUBTITLES, "Taille des sous-titres", 22, 60, "sp", { prefs.subtitleSp.roundToInt() },

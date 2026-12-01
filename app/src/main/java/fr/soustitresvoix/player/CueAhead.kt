@@ -35,11 +35,15 @@ class CueAheadFactory(private val onCue: (String?, CuesWithTiming) -> Unit) : Ex
         return this
     }
     fun setTrackListener(listener: (String?, Format) -> Unit): CueAheadFactory = apply { onTrack = listener }
+    @Volatile private var acceptedTracks: Set<String>? = null
+    /** Limit the reporting budget to these tracks; empty keeps every track. */
+    fun setTrackFilter(tracks: Set<String>): CueAheadFactory = apply { acceptedTracks = tracks.takeIf { it.isNotEmpty() } }
     fun setImageListener(track: String, listener: (CuesWithTiming) -> Unit): CueAheadFactory = apply {
         imageTrack = track
         onImageCue = listener
     }
     @Synchronized private fun report(track: String?, group: CuesWithTiming, origins: List<SsaOccurrence>? = null) {
+        acceptedTracks?.let { if (track !in it) return }
         val characters = group.cues.sumOf { it.text?.length ?: 0 }
         if (characters == 0) return
         if (reports >= limit || reportedChars + characters > 12_000_000) { truncated = true; return }
@@ -71,7 +75,17 @@ class CueAheadFactory(private val onCue: (String?, CuesWithTiming) -> Unit) : Ex
         private var capture = false; private var image = false; private var track: String? = null
         private val bytes = ByteArrayOutputStream()
         private var overflow = false
-        fun clear() { bytes.reset(); overflow = false }
+        // Two samples can carry byte-identical text at the same time, for two
+        // speakers saying the same word. Their relative bytes, hence their parser
+        // tokens, are equal: number repeats within this extraction pass. A seek
+        // clears the count, so re-reading the same region keeps the same identities.
+        private val repeats = HashMap<String, Int>()
+        fun clear() { bytes.reset(); overflow = false; repeats.clear() }
+        private fun distinct(origins: List<SsaOccurrence>?): List<SsaOccurrence>? = origins?.map { origin ->
+            if (repeats.size >= 200_000) { truncated = true; return@map origin }
+            val repeat = repeats.merge("${origin.startUs}:${origin.endUs}:${origin.token}", 1, Int::plus)!! - 1
+            if (repeat == 0) origin else origin.copy(token = "${origin.token}#$repeat")
+        }
         override fun format(format: Format) {
             clear(); track = format.id
             image = isBitmapSubtitle(format)
@@ -104,7 +118,7 @@ class CueAheadFactory(private val onCue: (String?, CuesWithTiming) -> Unit) : Ex
                 val group = try { CueDecoder().decode(timeUs, b, start, size) }
                     catch (_: RuntimeException) { truncated = true; null }
                 if (group != null) {
-                    if (image) onImageCue?.invoke(group) else report(track, group, originsFor(track, group))
+                    if (image) onImageCue?.invoke(group) else report(track, group, distinct(originsFor(track, group)))
                 }
             } else if (overflow || cryptoData != null || start < 0) {
                 truncated = true
@@ -131,6 +145,8 @@ class CueAheadFactory(private val onCue: (String?, CuesWithTiming) -> Unit) : Ex
         val default = DefaultSubtitleParserFactory()
         return object : SubtitleParser.Factory by default {
             override fun create(format: Format): SubtitleParser {
+                // Every PGS composition object, not only the last one of a display set.
+                if (format.sampleMimeType == MimeTypes.APPLICATION_PGS) return MultiObjectPgsParser()
                 val parser = default.create(format)
                 if (format.sampleMimeType in setOf(MimeTypes.TEXT_SSA, MimeTypes.APPLICATION_SUBRIP, MimeTypes.TEXT_VTT)) {
                     val annotated: (CuesWithTiming, List<SsaOccurrence>?, Consumer<CuesWithTiming>) -> Unit = { group, origins, output ->

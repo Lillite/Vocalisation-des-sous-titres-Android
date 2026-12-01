@@ -12,6 +12,9 @@ import androidx.media3.extractor.text.SubtitleParser
 import androidx.media3.extractor.text.webvtt.WebvttCueParser
 import androidx.media3.extractor.text.webvtt.WebvttCueInfo
 import androidx.media3.extractor.text.webvtt.WebvttParserUtil
+import fr.soustitresvoix.core.SubripRepair
+import fr.soustitresvoix.core.WebvttRepair
+import java.nio.charset.Charset
 import java.security.MessageDigest
 import java.util.ArrayDeque
 import java.util.PriorityQueue
@@ -36,8 +39,15 @@ internal class TextOccurrenceParser(
     override fun getCueReplacementBehavior() = delegate.cueReplacementBehavior
     override fun reset() = delegate.reset()
 
-    override fun parse(data: ByteArray, offset: Int, length: Int,
+    override fun parse(source: ByteArray, sourceOffset: Int, sourceLength: Int,
         options: SubtitleParser.OutputOptions, output: Consumer<CuesWithTiming>) {
+        // Identities keep the fingerprint of the original bytes; Media3 reads the
+        // lossless repair, which keeps every text line of every timed block.
+        val fingerprint = fingerprint(source, sourceOffset, sourceLength)
+        val repaired = repair(source, sourceOffset, sourceLength)
+        val data = repaired ?: source
+        val offset = if (repaired == null) sourceOffset else 0
+        val length = repaired?.size ?: sourceLength
         val groups = mutableListOf<CuesWithTiming>()
         var characters = 0L
         try {
@@ -51,7 +61,6 @@ internal class TextOccurrenceParser(
             delegate.parse(data, offset, length, options, Consumer { emit(it, null, output) })
             return
         }
-        val fingerprint = fingerprint(data, offset, length)
         val annotations = try {
             if (format.sampleMimeType == MimeTypes.TEXT_VTT) annotateVtt(groups, data, offset, length, fingerprint)
             else annotateSubrip(groups, fingerprint)
@@ -158,6 +167,21 @@ internal class TextOccurrenceParser(
                     event.info.startTimeUs, event.info.endTimeUs)
             })
         }
+    }
+
+    /** Null keeps Media3's own reading when no timed block is recognised. */
+    private fun repair(data: ByteArray, offset: Int, length: Int): ByteArray? {
+        val subrip = format.sampleMimeType == MimeTypes.APPLICATION_SUBRIP
+        if (!subrip && format.sampleMimeType != MimeTypes.TEXT_VTT) return null
+        fun at(index: Int) = if (index < length) data[offset + index].toInt() and 255 else -1
+        val charset = when {
+            at(0) == 0xFF && at(1) == 0xFE -> Charsets.UTF_16LE
+            at(0) == 0xFE && at(1) == 0xFF -> Charsets.UTF_16BE
+            else -> Charsets.UTF_8
+        }
+        val text = String(data, offset, length, charset as Charset).removePrefix("\uFEFF")
+        if (subrip && SubripRepair.blocks(text).isEmpty()) return null
+        return (if (subrip) SubripRepair.document(text) else WebvttRepair.document(text)).toByteArray(Charsets.UTF_8)
     }
 
     private fun key(group: CuesWithTiming) = Key(group.startTimeUs, group.durationUs, group.cues.map { it.text?.toString() })
