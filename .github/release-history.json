@@ -409,7 +409,7 @@
       "tag": "v1.1.0",
       "title": "Sous-titres en voix 1.1 — Lecture intégrale vérifiée",
       "prerelease": false,
-      "latest": true,
+      "latest": false,
       "notes": "docs/releases/1.1.0.md",
       "asset": {
         "name": "SousTitresVoix-1.1.0.apk",
@@ -422,18 +422,36 @@
       },
       "id": 440967230,
       "source_commit": "f1c318117ea9e2e622f1f672a7a1b7ac1f423a72"
+    },
+    {
+      "tag": "v1.1.1",
+      "title": "Sous-titres en voix 1.1.1 — Lecture réseau corrigée",
+      "prerelease": false,
+      "latest": true,
+      "notes": "docs/releases/1.1.1.md",
+      "asset": {
+        "name": "SousTitresVoix-1.1.1.apk",
+        "version_name": "1.1.1",
+        "version_code": 25,
+        "application_id": "fr.soustitresvoix.player.translation",
+        "id": 733491131,
+        "size": 102141218,
+        "sha256": "e08df4afc12fa6fac8da42ba1908d510cb5ce687a7b4922f3aba1c3cfc033974"
+      },
+      "id": 441085835,
+      "source_commit": "29694a67eb6fc0412438605364653c53d5b90a0b"
     }
   ],
   "next_release": {
-    "tag": "v1.1.1",
-    "title": "Sous-titres en voix 1.1.1 — Lecture réseau corrigée",
+    "tag": "v1.1.2",
+    "title": "Sous-titres en voix 1.1.2 — Aucune réplique perdue en silence",
     "prerelease": false,
     "latest": true,
-    "notes": "docs/releases/1.1.1.md",
+    "notes": "docs/releases/1.1.2.md",
     "asset": {
-      "name": "SousTitresVoix-1.1.1.apk",
-      "version_name": "1.1.1",
-      "version_code": 25,
+      "name": "SousTitresVoix-1.1.2.apk",
+      "version_name": "1.1.2",
+      "version_code": 26,
       "application_id": "fr.soustitresvoix.player.translation"
     }
   }

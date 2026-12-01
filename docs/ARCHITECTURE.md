@@ -66,6 +66,8 @@ Le cache optionnel de requêtes ne remplace pas le journal durable : une occurre
 
 `Media3SubtitleSource` produit les occurrences du parcours de lecture ; `FullSubtitleIndexer` tente l’index complet avec des tâches annulables. Les parseurs textuels communs doivent préserver les événements distincts. La déduplication élimine seulement les répétitions artificielles d’une même occurrence ; ni dialogue identique à un autre instant, ni panneau, ni événement superposé ne peut disparaître pour accélérer la traduction.
 
+Avant Media3, `TextOccurrenceParser` applique `SubripRepair` et `WebvttRepair` du noyau : réparation sans perte des blocs SRT et WebVTT, avec l’empreinte des octets d’origine pour les identités. `SrtSourceIntegrity` compare l’index d’un fichier ajouté SRT, VTT ou ASS au compte indépendant de `SubtitleSourceIntegrity`. `MultiObjectPgsParser` remplace l’analyseur PGS de Media3 pour conserver chaque objet d’un écran.
+
 `NetworkDataSourceFactory` fournit le même accès aux sources progressives au lecteur, à l’indexeur et à l’import de sous-titres distants. Le client de protocole ne réimplémente pas une narration parallèle. Les listes locales/réseau sont bornées, sans parcours récursif caché. Les références de médias distants restent opaques ; les secrets sont résolus au moment de l’accès.
 
 La prise en charge HLS/DASH/RTSP de Media3 est une capacité de lecture. Un manifeste ou direct n’est pas une preuve d’index fini complet. `FullSubtitleIndexer` rend la limite explicite ; ni « prêt hors ligne » ni « traduction intégrale » ne peut découler d’un index partiel. Voir la [matrice des sources](sources-medias.md).

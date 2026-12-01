@@ -1,8 +1,8 @@
-# Guide utilisateur — 1.1.1
+# Guide utilisateur — 1.1.2
 
-[Index](README.md) · [Installer](../README.md#installer-et-commencer-sur-android) · [Sources médias](sources-medias.md) · [Modèles](modeles-traduction.md) · [État de validation](releases/1.1.1.md)
+[Index](README.md) · [Installer](../README.md#installer-et-commencer-sur-android) · [Sources médias](sources-medias.md) · [Modèles](modeles-traduction.md) · [État de validation](releases/1.1.2.md)
 
-Ce guide décrit les commandes des sources 1.1.1. Les notes de version distinguent la validation de l’APK, la couverture des sources et les essais sur téléphone.
+Ce guide décrit les commandes des sources 1.1.2. Les notes de version distinguent la validation de l’APK, la couverture des sources et les essais sur téléphone.
 
 ## Se repérer
 
@@ -43,7 +43,9 @@ Deux répliques identiques à deux instants différents restent deux occurrences
 
 **Pause utilisateur est prioritaire.** Un déplacement, un changement de média/piste, une fermeture ou une erreur invalident les retours anciens et les autorisations de reprise correspondantes. Répéter une phrase ou relire une interruption sont des actions explicites. Une fin de traduction ne donne pas une permission générale de lancer la vidéo.
 
-Le **Bilan de vocalisation**, dans Diagnostic, indique si l’inventaire de la piste est complet. Il distingue les occurrences attendues, les fins confirmées par la voix, le passage courant, l’historique et les plages dépassées. Dans **Répliques restantes**, choisir une réplique, les répliques dépassées ou la lecture de toutes les restantes. L’image reste en pause pendant le rattrapage.
+Le **Bilan de vocalisation**, dans Diagnostic, indique si l’inventaire de la piste est complet. Il distingue les occurrences attendues, les fins confirmées par la voix, le passage courant, l’historique et les plages dépassées. Dans **Répliques restantes**, choisir une réplique, les répliques dépassées ou la lecture de toutes les restantes. L’image reste en pause pendant le rattrapage. Une réplique exclue volontairement par un réglage est comptée à part, comme « exclue » : elle n’empêche ni la confirmation de la couverture, ni la relecture des autres répliques restantes.
+
+Les fichiers SRT et WebVTT sont réparés sans perte avant leur lecture : une ligne vide dans une réplique, un séparateur oublié, un mot entre chevrons ou un minutage écrit avec un point ne font plus disparaître de texte. Un bloc vraiment illisible, ou une ligne ASS mal formée, provoque une erreur explicite au lieu d’une couverture annoncée comme complète.
 
 Pour une piste WebVTT HLS/DASH finie prise en charge, **Lire** attend le premier segment de sous-titres validé puis démarre. Les segments suivants sont préparés en arrière-plan. Chaque occurrence source garde son identité et son minutage. L’image attend à la limite de la plage vérifiée ou lorsque la voix doit finir une réplique. Le bilan reste partiel pendant la préparation et devient complet lorsque le dernier segment a été validé. Une configuration HLS/DASH hors périmètre provoque une erreur et une pause explicites.
 

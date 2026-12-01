@@ -2,6 +2,15 @@
 
 [Accueil](README.md) · [Documentation](docs/README.md) · [Versions et branches](docs/HISTORIQUE_BRANCHES.md) · [Validation](TESTING.md)
 
+## 1.1.2 — aucune réplique perdue en silence
+
+- Réparation sans perte des SRT et WebVTT avant Media3 : lignes vides dans une réplique (MKV convertis depuis l’ASS), séparateur oublié, mots entre chevrons, minutages avec point ou sans espaces, blocs vides.
+- Contrôle du nombre d’occurrences étendu aux fichiers VTT et ASS/SSA ; répliques identiques simultanées d’un MKV distinctes ; index en cache versionné ; limites de l’index limitées aux pistes demandées.
+- File vocale conservée après Synchronisation, changement d’exclusion ou de décodeur ; fin de vidéo complète avec pause de compréhension ; position enregistrée sans dépasser une réplique non mise en file ; ponctuation seule refusée par la voix sans blocage.
+- Bilan distinguant les exclusions volontaires, avertissements sur les réglages restaurés, la langue de la voix et la relecture OCR ; OCR PGS de chaque objet d’un écran.
+
+[Notes 1.1.2, corrections et limites](docs/releases/1.1.2.md)
+
 ## 1.1.1 — lecture réseau corrigée
 
 - Démarrage des pistes WebVTT HLS/DASH finies prises en charge dès le premier segment validé, préparation des segments suivants en arrière-plan et attente de l’image à la limite vérifiée ou pendant la voix. Toutes les occurrences source sont conservées et le dernier segment valide l’inventaire complet.

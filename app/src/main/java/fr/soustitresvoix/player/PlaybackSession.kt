@@ -239,7 +239,13 @@ class PlaybackSession(
                 }, duration.toLong())
             }
         } },
-        onFailure = { id, msg -> if (!closed && machine.snapshot().speakingId == id) {
+        onFailure = { id, msg -> if (!closed && machine.snapshot().speakingId == id && machine.failureIsUnspeakable(id)) {
+            // Punctuation or symbols alone refused by the voice: no word is lost,
+            // so continue instead of pausing on the same segment at every Play.
+            phraseEndUtterance = null
+            apply(machine.speechFailed(id, msg))
+            finishEndNarrationIfReady()
+        } else if (!closed && machine.snapshot().speakingId == id) {
             translation.playbackInterrupted()
             phraseEndUtterance = null
             completionSequence++
@@ -345,6 +351,7 @@ class PlaybackSession(
                     apply(machine.setMediaReady(player.playbackState == Player.STATE_READY))
                 }
                 translation.observeTrack()
+                warnVoiceLanguageMismatch()
                 features.tracksAvailable(tracks)
                 features.updateJournalContext()
                 onChanged()
@@ -638,8 +645,18 @@ class PlaybackSession(
         apply(machine.pause())
         if (focusHeld) { audioManager.abandonAudioFocusRequest(focus); focusHeld = false }
         if (holdStarted != 0L) { holdLatency.add(SystemClock.elapsedRealtime()-holdStarted); holdStarted=0 }
+        // The clock admits boundaries every 100 ms. A pause or an activity stop in
+        // between must not save a position past a boundary that is not yet queued:
+        // the restored queue would then never contain that occurrence.
+        // The translation route keeps its own validated-prefix holds and can call
+        // pause() itself, so the flush is limited to source narration and guarded.
+        if (!flushingBeforeSave && !translation.required && usesIndexedNarration() && player.playbackState != Player.STATE_ENDED) {
+            flushingBeforeSave = true
+            try { driveIndexedCues() } finally { flushingBeforeSave = false }
+        }
         savePosition()
     }
+    private var flushingBeforeSave = false
     fun seek(positionMs: Long) = seek(positionMs, userInitiated = true)
 
     private fun seek(positionMs: Long, userInitiated: Boolean) {
@@ -668,6 +685,24 @@ class PlaybackSession(
     fun resumeVoice() {
         if (media != null && features.recoverCheckpointBeforePlay()) playPreparedMedia(resumeVoice = true)
     }
+    private var voiceLanguageWarning: Pair<String, String>? = null
+    /** A voice can skip words written in a script it does not know, while the
+     * engine still reports the phrase as spoken. Say so once per track and voice. */
+    private fun warnVoiceLanguageMismatch() {
+        if (!prefs.narration || translation.required) return
+        fun iso3(tag: String?): String? = tag?.takeIf { it.isNotBlank() && !it.equals("und", true) }?.let {
+            val code = runCatching { java.util.Locale.forLanguageTag(it).isO3Language }.getOrNull()?.lowercase()
+            when (code) { "fre" -> "fra"; "ger" -> "deu"; "dut" -> "nld"; "chi" -> "zho"; "cze" -> "ces"; "gre" -> "ell"; else -> code }
+        }?.takeIf { it.isNotBlank() }
+        val track = iso3(selectedSubtitleFormat()?.language) ?: return
+        val voice = iso3(speech.language) ?: return
+        if (track == voice || voiceLanguageWarning == (track to voice)) return
+        voiceLanguageWarning = track to voice
+        val name = java.util.Locale.forLanguageTag(selectedSubtitleFormat()?.language.orEmpty()).getDisplayLanguage(java.util.Locale.FRENCH)
+        onMessage("La piste de sous-titres semble en ${name.ifBlank { track }} alors que la voix choisie est d’une autre langue. " +
+            "Certains mots peuvent être mal prononcés ou omis par la voix. Choisis une voix de cette langue ou active la traduction.", false)
+    }
+
     private fun selectedSubtitleFormat(): Format? {
         for (group in player.currentTracks.groups) if (group.type == C.TRACK_TYPE_TEXT)
             for (i in 0 until group.length) if (group.isTrackSelected(i)) return group.getTrackFormat(i)
@@ -1023,7 +1058,7 @@ class PlaybackSession(
         machine.setNarrationLanguage(speech.language)
         if (appliedFilters != prefs.filters) {
             appliedFilters = prefs.filters
-            apply(machine.reset(false)); apply(machine.setMediaReady(player.playbackState == Player.STATE_READY))
+            resetKeepingUnfinished(); apply(machine.setMediaReady(player.playbackState == Player.STATE_READY))
             lastCue?.let { forwardCues(it) }
         }
         apply(machine.setMode(prefs.mode)); apply(machine.setEnabled(prefs.narration))
@@ -1073,13 +1108,20 @@ class PlaybackSession(
             lastRawCaption = translated.filterNotNull().joinToString("\n"); onCaption(lastRawCaption)
             updateCaptionOverride()
             // Filtering the translated text never changes the correspondence with its source identity.
-            val pairs = occurrences.zip(translated.filterNotNull()).map { (item, text) -> item to SpeechTools.filter(text, prefs.filters) }
-                .filter { it.second.isNotBlank() }
+            val filtered = occurrences.zip(translated.filterNotNull()).map { (item, text) -> item to SpeechTools.filter(text, prefs.filters) }
+            machine.markFiltered(filtered.filter { it.second.isBlank() }.map { it.first.identity })
+            val pairs = filtered.filter { it.second.isNotBlank() }
             apply(machine.cues(group.presentationTimeUs, pairs.map { it.second }, false,
                 pairs.map { it.first.identity }, pairs.map { it.first.endUs / 1000 + prefs.allowedLagMs }))
             return
         }
         lastRawCaption = captions.joinToString("\n"); onCaption(lastRawCaption)
+        // Record deliberate exclusions so the report shows them as excluded,
+        // not as occurrences the narrator silently failed to read.
+        val excluded = ahead.activeItems(selectedTextId(), group.presentationTimeUs).filter {
+            fr.soustitresvoix.core.SubtitleText.clean(it.raw).isNotBlank() && SpeechTools.filter(it.raw, prefs.filters).isBlank()
+        }
+        if (excluded.isNotEmpty()) { features.register(excluded); machine.markFiltered(excluded.map { it.identity }) }
         val clean = captions.map { SpeechTools.filter(it, prefs.filters) }.filter { it.isNotBlank() }
         val occurrences = resolveSourceOccurrences(clean, group.presentationTimeUs, prefs.filters)
         occurrences?.let(features::register)
@@ -1141,7 +1183,10 @@ class PlaybackSession(
         val saved=media ?: return
         pause(); prefs.putBool("preferSoftware",software)
         val position=player.currentPosition
-        player.stop(); open(saved.copy(positionMs=position))
+        // Record the narration checkpoint with the new decoder preference, then
+        // reopen through the session restore so owed replicas are not dropped.
+        savePosition()
+        player.stop(); open(saved.copy(positionMs=position), restoreSession = true)
         onMessage("Sélection ${if(software) "logicielle prioritaire" else "normale"} demandée. Appuie sur Lire ; un décodeur absent n’est pas ajouté.",false)
     }
     fun attachSubtitle(path: String?, mime: String?) {
@@ -1344,8 +1389,22 @@ class PlaybackSession(
 
     internal fun invalidateTimedNarration() {
         completionSequence++; phraseEndUtterance = null; timedCursorMs = null
-        apply(machine.reset(false)); apply(machine.setMediaReady(player.playbackState == Player.STATE_READY))
+        resetKeepingUnfinished(); apply(machine.setMediaReady(player.playbackState == Player.STATE_READY))
         updateCaptionOverride(); rearmCurrentSubtitles()
+    }
+
+    /** A timing correction or an exclusion change starts a new narration pass,
+     * but the occurrences still owed are re-resolved from the source index and
+     * kept ahead of later boundaries instead of being dropped. */
+    private fun resetKeepingUnfinished() {
+        val unfinished = machine.unfinishedIdentities()
+        apply(machine.reset(false))
+        if (unfinished.isEmpty()) return
+        val byIdentity = ahead.selected(selectedTextId()).associateBy { it.identity }
+        val resolved = unfinished.mapNotNull { identity -> byIdentity[identity] }
+        val texts = resolved.map { item -> item.identity to translation.textFor(item)?.let { SpeechTools.filter(it, prefs.filters) } }
+        machine.markFiltered(texts.filter { it.second != null && it.second!!.isBlank() }.map { it.first })
+        apply(machine.readmitUnfinished(texts.mapNotNull { (identity, text) -> text?.takeIf { it.isNotBlank() }?.let { identity to it } }))
     }
     internal fun previewSynchronizedCaption() {
         updateCaptionOverride()
@@ -1353,7 +1412,9 @@ class PlaybackSession(
         val item = ahead.activeItems(selectedTextId(), sourceMs * 1000).firstOrNull()
             ?: ahead.planningItems(selectedTextId(), sourceMs).firstOrNull()
         if (item == null) { onMessage("Aucune réplique à cet instant. Déplace la vidéo vers un sous-titre.", false); return }
-        val corrected = features.timeline.mapInterval(item.startUs / 1000, item.endUs / 1000, narration = true)
+        // A cue shorter than one millisecond still has a positive interval.
+        val startMs = item.startUs / 1000
+        val corrected = features.timeline.mapInterval(startMs, (item.endUs / 1000).coerceAtLeast(startMs + 1), narration = true)
         onMessage("Réplique corrigée : ${corrected.startMs} à ${corrected.endMs} ms. La vidéo reste en pause.", false)
     }
 
@@ -1547,11 +1608,13 @@ class PlaybackSession(
         if (boundaries.size > INDEX_BATCH) {
             val epoch = mediaEpoch
             val seekTicket = seekSequence
-            val completionTicket = completionSequence
             val timeline = features.timeline
+            // A comprehension pause after each phrase also advances completionSequence.
+            // It must not cancel this continuation: Pause, seek, errors and media or
+            // track changes are covered by the intent, epoch and sequence checks.
             if (machine.snapshot().wantsPlayback) handler.post {
                 if (!closed && token == endDrainCallbackToken && epoch == mediaEpoch && seekTicket == seekSequence &&
-                    completionTicket == completionSequence && timeline == features.timeline && track == selectedTextId() &&
+                    timeline == features.timeline && track == selectedTextId() &&
                     player.playbackState == Player.STATE_ENDED && machine.snapshot().wantsPlayback && !endDrainComplete)
                     drainNarrationAfterVideoEnd()
             }

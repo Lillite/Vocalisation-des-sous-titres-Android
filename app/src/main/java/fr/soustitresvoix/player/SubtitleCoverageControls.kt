@@ -219,7 +219,8 @@ internal class SubtitleCoverageControls(
             .setView(layout).setNegativeButton("Annuler", null)
             .setPositiveButton(if (sampledDurationUs == null) "Joindre la piste validée" else "Exporter le SRT partiel", null).create()
         fun refresh() {
-            val instruction = if (sampledDurationUs == null) "Corrige et confirme chaque texte avant de joindre la piste."
+            val instruction = if (sampledDurationUs == null) "Corrige et confirme chaque texte avant de joindre la piste. " +
+                "La reconnaissance peut omettre une ligne en italique, peu contrastée ou un second texte du même écran : compare avec la vidéo quand c’est possible."
                 else "Couverture partielle. Corrige les textes et les minutages estimés avant l’export."
             summary.text = "$count / ${proposals.size} répliques validées. $instruction"
             dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = count == proposals.size

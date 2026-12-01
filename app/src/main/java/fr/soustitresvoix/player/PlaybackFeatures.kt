@@ -152,6 +152,7 @@ internal class PlaybackFeatures(
         restoredJournalRecord = previous.takeIf { it.narrationJournalRevision != null }
         restoredInventoryFingerprint = previous.narrationInventoryFingerprint
         restoring = true
+        val coverageBefore = session.prefs.coverageSummary()
         session.prefs.restoreSettings(previous.settings)
         // The order matters: setting an engine clears the old selected voice.
         session.prefs.enginePackage = previous.enginePackage
@@ -159,6 +160,10 @@ internal class PlaybackFeatures(
         runCatching { fr.soustitresvoix.core.NarrationMachine.Mode.valueOf(previous.narrationMode) }
             .getOrNull()?.let(session.prefs::setMode)
         restoring = false
+        // These settings are global once restored: say so whenever they differ.
+        val coverageAfter = session.prefs.coverageSummary()
+        if (coverageAfter != coverageBefore)
+            message("Réglages enregistrés avec cette vidéo restaurés : $coverageAfter. Ils restent actifs pour les vidéos suivantes.", false)
         restoreImage(previous.image)
         return saved.copy(positionMs = if (saved.positionMs > 0) saved.positionMs else previous.positionMs,
             subtitlePath = saved.subtitlePath ?: previous.subtitlePath,
@@ -737,7 +742,14 @@ internal class PlaybackFeatures(
 
     private data class Coverage(val inventory: Inventory?, val journal: NarrationLedger.Snapshot) {
         val entries = journal.entries.associateBy { it.identityHash }
-        val remaining = inventory?.items.orEmpty().filter { item -> (entries[item.hash]?.completions ?: 0) == 0 }
+        // A user exclusion is reported apart: it is neither read nor owed.
+        val excluded = inventory?.items.orEmpty().filter { item ->
+            entries[item.hash]?.let { it.completions == 0 && it.state == NarrationLedger.State.FILTERED } == true
+        }
+        private val excludedHashes = excluded.mapTo(HashSet()) { it.hash }
+        val remaining = inventory?.items.orEmpty().filter { item ->
+            (entries[item.hash]?.completions ?: 0) == 0 && item.hash !in excludedHashes
+        }
         val verified get() = inventory?.verified == true && !journal.capacityExceeded
         val passCompleted get() = if (verified) inventory?.items.orEmpty().count {
             entries[it.hash]?.lastCompletedGeneration == journal.generation
@@ -749,8 +761,9 @@ internal class PlaybackFeatures(
         if (!session.prefs.narration || session.selectedTextId() == null) return true
         val result = coverage()
         val complete = result.verified && result.remaining.isEmpty()
+        val exclusions = if (result.excluded.isEmpty()) "" else " ${result.excluded.size} exclues par tes réglages."
         val description = when {
-            complete -> "Couverture du film confirmée : ${result.inventory?.items?.size ?: 0} répliques terminées. ${result.passCompleted} dans ce passage."
+            complete -> "Couverture du film confirmée : ${(result.inventory?.items?.size ?: 0) - result.excluded.size} répliques terminées. ${result.passCompleted} dans ce passage.$exclusions"
             result.remaining.isNotEmpty() -> "Fin de l’image. ${result.remaining.size} répliques repérées restent à lire. Ouvre le bilan de vocalisation."
             else -> "Fin de la vocalisation détectée. La couverture complète de cette piste reste non vérifiable."
         }
@@ -762,7 +775,7 @@ internal class PlaybackFeatures(
         val result = coverage()
         val journal = result.journal
         val total = result.inventory?.items?.size ?: 0
-        val finished = total - result.remaining.size
+        val finished = total - result.remaining.size - result.excluded.size
         val coverageLine = if (result.verified) "$total répliques attendues. $finished terminées sur le film. ${result.remaining.size} à rattraper."
             else "Inventaire complet indisponible. $total répliques reçues et retenues jusqu’à cette position. " +
                 "$finished terminées parmi elles. ${result.remaining.size} à rattraper."
@@ -773,7 +786,7 @@ internal class PlaybackFeatures(
         val limitedHistory = if (!result.verified && receivedTruncated) "\nLa mémoire des répliques reçues est partielle." else ""
         return "$coverageLine\n${result.passCompleted} répliques terminées dans le passage courant.\n" +
             "${journal.interruptedCount} interrompues. ${journal.errorCount} en erreur. ${journal.pendingCount} en attente. " +
-            "${journal.filteredCount} exclues. $skipCount restantes dans des intervalles sautés.$missingWindow$limitedHistory\n" +
+            "${maxOf(journal.filteredCount, result.excluded.size)} exclues. $skipCount restantes dans des intervalles sautés.$missingWindow$limitedHistory\n" +
             if (journal.capacityExceeded) "La limite du journal est atteinte. Le bilan est incomplet."
             else "Une réplique terminée a reçu la confirmation vocale de chaque segment. Les répétitions restent distinctes du total du film."
     }
@@ -833,14 +846,20 @@ internal class PlaybackFeatures(
         session.pause()
         fun read() {
             val byHash = inventory()?.items.orEmpty().associateBy { it.hash }
-            val items = expected.map { item ->
+            val items = expected.mapNotNull { item ->
                 val cue = byHash[item.hash]?.cue
                 val text = cue?.let { session.translation.textFor(it) }?.let { SpeechTools.filter(it, session.prefs.filters) }
-                if (cue == null || text.isNullOrBlank()) {
+                if (cue == null || text == null) {
                     message("La réplique à ${formatTime(item.startMs)} n’est pas prête. Vérifie le texte et la traduction.", true)
                     return
                 }
-                cue to text
+                // An occurrence excluded by the current settings is skipped, not a
+                // reason to abandon every other occurrence the user asked to hear.
+                if (text.isBlank()) { session.machine.markFiltered(listOf(cue.identity)); null } else cue to text
+            }
+            if (items.isEmpty()) {
+                message("Les répliques choisies sont exclues par tes réglages actuels.", false)
+                return
             }
             register(items.map { it.first })
             if (!session.requestNarrationReplayFocus()) return

@@ -69,11 +69,18 @@ object TranslationReview {
             }
             if (original.text.length >= 40 && (result.text.length * 4 < original.text.length || result.text.length > original.text.length * 4))
                 reasons += "Longueur très différente : une omission ou un ajout est possible."
+            val sourceSpeakers = dialogueLines(original.text)
+            if (sourceSpeakers >= 2 && dialogueLines(result.text) < sourceSpeakers)
+                reasons += "Réplique d’un interlocuteur possiblement absente : la source contient $sourceSpeakers lignes de dialogue."
             if (original.text.length >= 20 && original.text.equals(result.text, ignoreCase = true))
                 reasons += "Texte identique à la source : peut être correct pour des noms ou une langue déjà française."
             if (reasons.isEmpty()) null else TranslationReviewHint(original.id, reasons)
         }
     }
+
+    private val dialogueDash = Regex("^\\s*[-‐‑‒–—―]\\s*\\S")
+    /** Lines introduced by a dialogue dash, one per speaker in usual subtitles. */
+    private fun dialogueLines(text: String): Int = text.lines().count { dialogueDash.containsMatchIn(it) }
 }
 
 data class SubtitleLanguageHint(val code: String?, val explanation: String)
