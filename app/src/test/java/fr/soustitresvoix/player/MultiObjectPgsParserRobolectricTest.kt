@@ -57,6 +57,16 @@ class MultiObjectPgsParserRobolectricTest {
         assertEquals(1, parse(PgsParser(), display).cues.size)
     }
 
+    @Test fun aPlacementWrittenDespiteAZeroCountIsStillRead() {
+        val display = ByteArrayOutputStream().apply {
+            segment(this, 0x14, palette())
+            segment(this, 0x15, objectData(0))
+            segment(this, 0x16, bytes(*short(1920), *short(1080), 0x10, 0, 0, 0, 0, 0, 0, *short(0), 0, 0, *short(0), *short(0)))
+            segment(this, 0x80, ByteArray(0))
+        }.toByteArray()
+        assertEquals(1, parse(MultiObjectPgsParser(), display).cues.size)
+    }
+
     @Test fun objectsDefinedEarlierInTheEpochAreReused() {
         val parser = MultiObjectPgsParser()
         val first = ByteArrayOutputStream().apply {

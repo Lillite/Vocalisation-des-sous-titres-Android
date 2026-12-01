@@ -118,9 +118,12 @@ internal class MultiObjectPgsParser : SubtitleParser {
         val state = buffer.readUnsignedByte()
         buffer.skipBytes(1) // Palette update flag.
         paletteId = buffer.readUnsignedByte()
-        val count = buffer.readUnsignedByte()
+        val declared = buffer.readUnsignedByte()
         if (state and 0x80 != 0) { objects.clear(); palettes.clear() } // Epoch start: earlier definitions end.
         var remaining = sectionLength - 11
+        // A clearing composition has no placement bytes. When a placement is
+        // present despite a zero count, read it as Media3 did instead of losing it.
+        val count = if (declared == 0 && remaining >= 8) 1 else declared
         val read = ArrayList<Placement>(count)
         repeat(count) {
             if (remaining < 8) return@repeat

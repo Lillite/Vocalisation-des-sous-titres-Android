@@ -50,7 +50,7 @@ Pour le natif, utiliser `python3 tools/run-native-translation-tests.py --help`, 
 
 ## Tests Android avant chaque fusion
 
-Le workflow [Android — APK et tests avant fusion](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/workflows/android.yml) construit les APK de test et exécute JVM, lint et instrumentation avant toute fusion. Le changement final doit être testé sur son propre commit de proposition, avec inventaire source et XML frais rapprochés. L’inventaire source 1.1.2 attend **221 méthodes noyau, 717 JVM application et 122 Android**, soit **1 060 méthodes distinctes**. Cet effectif est une attente de couverture, pas une réussite d’exécution ; seuls les XML frais du passage final établissent les méthodes exécutées. Ne pas figer le nombre d’une ancienne version comme preuve actuelle.
+Le workflow [Android — APK et tests avant fusion](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/workflows/android.yml) construit les APK de test et exécute JVM, lint et instrumentation avant toute fusion. Le changement final doit être testé sur son propre commit de proposition, avec inventaire source et XML frais rapprochés. L’inventaire source 1.1.2 attend **221 méthodes noyau, 718 JVM application et 122 Android**, soit **1 061 méthodes distinctes**. Cet effectif est une attente de couverture, pas une réussite d’exécution ; seuls les XML frais du passage final établissent les méthodes exécutées. Ne pas figer le nombre d’une ancienne version comme preuve actuelle.
 
 Les tests instrumentés doivent s’exécuter sur l’APK **release de test** sous Android 17/API 37, conformément au workflow. Pour une exécution locale sur appareil/émulateur disponible :
 
