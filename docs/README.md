@@ -24,6 +24,8 @@ Cette page rassemble toute la documentation, classée selon ce que vous cherchez
 
 ## Développer et vérifier
 
+**Commencez par l’[espace développeurs](developpeurs/README.md)** : prise en main et construction, carte complète du code, moteur de narration en détail, tests et intégration continue, recettes de modification, publication et dépannage.
+
 - [Architecture et carte du code](ARCHITECTURE.md) : trajet d’une réplique, identités, annulation et reprise.
 - [Contribuer](../CONTRIBUTING.md) et [consignes de développement](../AGENTS.md) : préparer une modification, fusionner, publier une version signée.
 - [Validation](../TESTING.md) : compiler, tester, signer et prouver chaque version.

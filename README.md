@@ -71,7 +71,7 @@ Utilisez le [formulaire de signalement GitHub](https://github.com/Lillite/Vocali
 | Ouvrir des vidéos sur une carte SD, un lien ou un serveur | [Sources locales et réseau](docs/sources-medias.md) |
 | Traduire avec un service en ligne ou sur le téléphone | [Moteurs de traduction](docs/GUIDE_MOTEURS_TRADUCTION.md), [modèles sur le téléphone](docs/modeles-traduction.md) |
 | Voir les nouveautés de chaque version | [Journal des changements](CHANGELOG.md) |
-| Contribuer au code | [Index de la documentation](docs/README.md#développer-et-vérifier) |
+| Reprendre, adapter ou corriger le code | [Espace développeurs](docs/developpeurs/README.md) |
 
 ## Réalisation et licences
 

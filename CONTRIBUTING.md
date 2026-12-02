@@ -1,6 +1,6 @@
 # Contribuer à Sous-titres en voix
 
-[Accueil](README.md) · [Documentation](docs/README.md) · [Architecture](docs/ARCHITECTURE.md) · [Validation](TESTING.md) · [Consignes](AGENTS.md)
+[Accueil](README.md) · [Espace développeurs](docs/developpeurs/README.md) · [Documentation](docs/README.md) · [Architecture](docs/ARCHITECTURE.md) · [Validation](TESTING.md) · [Consignes](AGENTS.md)
 
 `main` est la référence du projet. Un travail terminé et vérifié doit y être fusionné avant d’être annoncé comme livré. La 1.1.2 conserve l’identité `fr.soustitresvoix.player.translation`, le code 26 et le certificat durable de la série Traduction. Une release stable ne transforme pas les backends expérimentaux en matériel universellement qualifié.
 
