@@ -180,4 +180,4 @@ Les réglages s’appliquent immédiatement. **Fermer** les garde ; **Annuler mo
 - **Sous-titres en images** : préparez-les avec la reconnaissance de texte, ou ajoutez un fichier de sous-titres texte.
 - **Vidéo sur internet sans vérification complète** : certains flux ne le permettent pas ; voir [les sources réseau](sources-medias.md#lecture-indexation-et-vocalisation).
 
-Si le problème persiste, [signalez-le](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose) en indiquant la version, votre téléphone, la voix utilisée et les étapes. N’envoyez jamais de vidéo personnelle ni de mot de passe.
+Si le problème persiste, écrivez à **retired_vanilla783@simplelogin.com** ou [signalez-le](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose) en indiquant la version, votre téléphone, la voix utilisée et les étapes. N’envoyez jamais de vidéo personnelle ni de mot de passe.

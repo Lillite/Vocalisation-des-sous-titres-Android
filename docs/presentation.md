@@ -43,10 +43,14 @@ L’application est en version stable 1.1.2. Chaque version est vérifiée par p
 
 Elle ne lit pas les vidéos protégées des plateformes de streaming, ne fournit pas d’audiodescription de l’image, et la lecture en arrière-plan écran éteint n’est pas garantie. Les [questions fréquentes](faq.md) détaillent ces limites.
 
+## Libre et réutilisable
+
+Le code et la documentation sont publiés sous [licence MIT](../LICENSE) : une association ou un développeur peut librement les reprendre, les adapter et les redistribuer, à la seule condition de mentionner les auteurs.
+
 ## Un projet réalisé par intelligence artificielle
 
 **La conception de l’application, l’écriture du code, les corrections, les tests automatisés et la documentation sont produits par intelligence artificielle, à partir des demandes, des indications et des retours de son utilisateur.** Les composants tiers, comme Android, Media3, llama.cpp ou les voix de synthèse, restent l’œuvre de leurs auteurs ; voir les [attributions](../ATTRIBUTIONS.md).
 
 ## Contact et retours
 
-Les remarques, difficultés et suggestions peuvent être déposées dans le [formulaire de signalement](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose) du projet.
+Pour toute question, remarque ou proposition de partenariat, écrivez à **retired_vanilla783@simplelogin.com**. Les difficultés techniques peuvent aussi être déposées dans le [formulaire de signalement](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose) du projet.

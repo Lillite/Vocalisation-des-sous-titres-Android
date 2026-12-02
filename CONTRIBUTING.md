@@ -57,4 +57,4 @@ Compléter les [notes 1.1.2](docs/releases/1.1.2.md#validation-et-publication) a
 
 Fournir version/code, Android, appareil, moteur/voix, modèle/SHA si GGUF, mode demandé, réglages, format/protocole, étapes et résultat attendu/observé. Joindre si possible un petit exemple synthétique et un rapport expurgé. Un arrêt Android de motif 6/ANR ne prouve pas un OOM ni la responsabilité d’un pilote ; conserver la cause indéterminée si les données ne permettent pas de conclure.
 
-Le dépôt ne définit pas de licence générale de redistribution du code propre au projet. La réalisation par IA et les licences tierces ne remplacent pas une telle licence.
+Le travail propre au projet est publié sous [licence MIT](LICENSE). En proposant une contribution, vous acceptez qu’elle soit publiée sous cette licence. Les composants tiers ajoutés conservent leur licence et doivent figurer dans [ATTRIBUTIONS.md](ATTRIBUTIONS.md).

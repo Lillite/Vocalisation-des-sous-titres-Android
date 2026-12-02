@@ -25,6 +25,10 @@ Cet espace réunit tout ce qu’il faut pour reprendre, adapter, corriger ou ét
 - [Attributions](../../ATTRIBUTIONS.md) : versions et licences des composants tiers.
 - [Documents historiques](../historique/README.md) : conception détaillée de chaque étape, contrats image et audio.
 
+## Licence et contact
+
+Le code est sous [licence MIT](../../LICENSE) : reprise, adaptation et redistribution libres, avec mention des auteurs. Les composants tiers gardent leur licence ([attributions](../../ATTRIBUTIONS.md)). Contact : **retired_vanilla783@simplelogin.com**.
+
 ## Les cinq règles qui priment sur tout
 
 Ces règles résument les [consignes du projet](../../AGENTS.md). Toute modification doit les respecter.

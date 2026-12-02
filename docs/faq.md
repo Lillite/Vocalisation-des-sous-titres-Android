@@ -20,6 +20,10 @@ Sur les téléphones et tablettes Android 8 ou plus récents. Elle n’existe pa
 
 Elle est distribuée directement sous forme de fichier APK sur sa page GitHub. Voir [Installer ou mettre à jour](guide-utilisateur.md#installer-ou-mettre-à-jour).
 
+### Puis-je réutiliser ou modifier le code ?
+
+Oui. Le projet est publié sous [licence MIT](../LICENSE) : vous pouvez l’utiliser, le modifier et le redistribuer librement, y compris dans un autre projet, à condition de conserver la mention des auteurs et le texte de la licence. La [documentation pour les développeurs](developpeurs/README.md) explique comment reprendre le code.
+
 ### Qui a créé cette application ?
 
 Elle a été entièrement réalisée par intelligence artificielle, à partir des demandes et des retours de la personne qui porte le projet. Les composants tiers, comme les voix de synthèse ou le lecteur vidéo Media3, restent l’œuvre de leurs auteurs.
@@ -120,4 +124,4 @@ Installez la nouvelle version par-dessus l’ancienne, sans la désinstaller. Vo
 
 ### Où signaler un problème ou proposer une amélioration ?
 
-Dans le [formulaire de signalement](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose). Indiquez la version, votre téléphone, la voix utilisée et ce qui s’est passé. N’envoyez jamais de vidéo personnelle ni de mot de passe.
+Par e-mail à **retired_vanilla783@simplelogin.com**, ou dans le [formulaire de signalement](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose). Indiquez la version, votre téléphone, la voix utilisée et ce qui s’est passé. N’envoyez jamais de vidéo personnelle ni de mot de passe.

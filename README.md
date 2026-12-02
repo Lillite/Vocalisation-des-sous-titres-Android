@@ -59,7 +59,7 @@ La liste complète et précise figure dans les [questions fréquentes](docs/faq.
 
 ## Donner votre avis ou signaler un problème
 
-Utilisez le [formulaire de signalement GitHub](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose). Indiquez la version de l’application, votre modèle de téléphone, la voix utilisée et ce qui s’est passé. N’envoyez jamais de vidéo personnelle ni de mot de passe.
+Écrivez à **retired_vanilla783@simplelogin.com**, ou utilisez le [formulaire de signalement GitHub](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose). Indiquez la version de l’application, votre modèle de téléphone, la voix utilisée et ce qui s’est passé. N’envoyez jamais de vidéo personnelle ni de mot de passe.
 
 ## Documentation
 
@@ -73,8 +73,8 @@ Utilisez le [formulaire de signalement GitHub](https://github.com/Lillite/Vocali
 | Voir les nouveautés de chaque version | [Journal des changements](CHANGELOG.md) |
 | Reprendre, adapter ou corriger le code | [Espace développeurs](docs/developpeurs/README.md) |
 
-## Réalisation et licences
+## Réalisation et licence
 
 **Ce projet est réalisé intégralement par intelligence artificielle : la conception de l’application, l’écriture du code, les corrections, les tests automatisés et la documentation sont produits par IA à partir des demandes, des indications et des retours de son utilisateur.** Cette mention concerne le travail propre au projet. Android, Kotlin, Media3, llama.cpp, les moteurs vocaux, les services de traduction et les autres composants tiers restent les créations de leurs auteurs respectifs ; voir les [attributions](ATTRIBUTIONS.md).
 
-Le dépôt ne définit pas encore de licence générale de redistribution du travail propre au projet. La disponibilité publique du code et les licences des composants tiers ne remplacent pas une telle licence.
+Le travail propre au projet (code, tests, outils et documentation) est publié sous **licence MIT** : chacun peut l’utiliser, le modifier, l’adapter et le redistribuer librement, à la seule condition de conserver la mention des auteurs et le texte de la [licence](LICENSE). Les composants tiers gardent leurs propres licences, listées dans les [attributions](ATTRIBUTIONS.md).
