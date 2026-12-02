@@ -1,6 +1,6 @@
 # Catalogue guidé des moteurs vocaux Android
 
-[Accueil](../README.md) · [Documentation](README.md) · [Essais sur téléphone](TESTS_TELEPHONE.md)
+[Accueil](../README.md) · [Documentation](README.md) · [Essais sur téléphone](historique/TESTS_TELEPHONE.md)
 
 Le catalogue vocal est conservé dans la 0.5.1. La date d’audit ci-dessous décrit la vérification documentaire des moteurs ; elle n’est pas une nouvelle mesure de leurs voix sur téléphone.
 

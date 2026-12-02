@@ -1,6 +1,6 @@
 # Architecture et invariants — 1.0.0
 
-[Index](README.md) · [Contribution](../CONTRIBUTING.md) · [Validation](../TESTING.md) · [Référence détaillée antérieure](archives/architecture-avant-1.0.0.md)
+[Index](README.md) · [Contribution](../CONTRIBUTING.md) · [Validation](../TESTING.md) · [Référence détaillée antérieure](historique/archives/architecture-avant-1.0.0.md)
 
 Cette carte décrit les responsabilités des sources 1.0.0. Les invariants sont des obligations de conception ; les résultats d’exécution restent attachés au commit effectivement testé. Le module `core` est indépendant d’Android ; `app` compose Media3, Android TTS, stockage, réseau, interface et calcul natif.
 
@@ -46,7 +46,7 @@ Les chemins Java/Kotlin Android ci-dessous sont relatifs à [`app/src/main/java/
 | Son du film | `SpeechBandProcessor`, `ExpertAudioProcessor`, `AudioDspControls`, `AudioDialogOwner` | Atténuation/traitement du PCM, réglages séparés de la voix et durée de vie des fenêtres |
 | Natif | [`local_translation_engine.cpp`](../app/src/main/cpp/local_translation_engine.cpp), JNI et CMake | llama.cpp épinglé, tokenisation, préfixe, greedy, backends et diagnostics bornés |
 
-Les adaptateurs de `PlaybackComponents` ne créent pas encore une implémentation entièrement indépendante de Media3 : la façade Player, les pistes et certains types restent Media3. La [modularisation initiale](MODULARISATION_ETAPE_1.md) et les [capacités/observations](CAPACITES_ETAPE_2.md) détaillent ces contrats.
+Les adaptateurs de `PlaybackComponents` ne créent pas encore une implémentation entièrement indépendante de Media3 : la façade Player, les pistes et certains types restent Media3. La [modularisation initiale](historique/MODULARISATION_ETAPE_1.md) et les [capacités/observations](historique/CAPACITES_ETAPE_2.md) détaillent ces contrats.
 
 ## Identités et caches
 

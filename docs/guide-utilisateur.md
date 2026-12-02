@@ -1,140 +1,183 @@
-# Guide utilisateur — 1.1.2
+# Guide d’utilisation — version 1.1.2
 
-[Index](README.md) · [Installer](../README.md#installer-et-commencer-sur-android) · [Sources médias](sources-medias.md) · [Modèles](modeles-traduction.md) · [État de validation](releases/1.1.2.md)
+[Accueil du projet](../README.md) · [Questions fréquentes](faq.md) · [Présentation](presentation.md) · [Toute la documentation](README.md)
 
-Ce guide décrit les commandes des sources 1.1.2. Les notes de version distinguent la validation de l’APK, la couverture des sources et les essais sur téléphone.
+Ce guide explique comment utiliser Sous-titres en voix, étape par étape. Chaque partie peut se lire seule. Les noms des boutons et des réglages sont écrits en **gras**, tels qu’ils apparaissent dans l’application.
 
-## Se repérer
+## Sommaire
 
-L’interface utilise un thème **Material 3 sombre**, avec couleurs dynamiques sur Android 12 et suivants. La barre du bas comporte quatre onglets dont les libellés restent visibles. Un changement d’onglet montre une autre page sans recréer la session, mettre en pause, reprendre ou relancer une traduction.
+1. [Installer ou mettre à jour](#installer-ou-mettre-à-jour)
+2. [Se repérer dans l’application](#se-repérer-dans-lapplication)
+3. [Choisir la voix](#choisir-la-voix)
+4. [Regarder une vidéo](#regarder-une-vidéo)
+5. [Choisir comment la voix suit la vidéo](#choisir-comment-la-voix-suit-la-vidéo)
+6. [Vérifier que tout a été lu : le bilan](#vérifier-que-tout-a-été-lu--le-bilan)
+7. [Traduire les sous-titres](#traduire-les-sous-titres)
+8. [Sous-titres en images et panneaux](#sous-titres-en-images-et-panneaux)
+9. [Décaler les sous-titres](#décaler-les-sous-titres)
+10. [Reprendre plus tard](#reprendre-plus-tard)
+11. [Préparer à l’avance et écouter hors ligne](#préparer-à-lavance-et-écouter-hors-ligne)
+12. [Trouver et modifier un réglage](#trouver-et-modifier-un-réglage)
+13. [Image et son](#image-et-son)
+14. [En cas de problème](#en-cas-de-problème)
 
-| Onglet | Commandes principales |
-| --- | --- |
-| **Accueil** | Vidéo, Lire/Pause, déplacement, plein écran, ouverture avec le sélecteur Android, démonstration intégrée, pistes audio et textuelles, ajout de sous-titres, répétition et reprise de la voix |
-| **Explorer** | Stockage partagé, carte SD accessible, sélecteur Android, connexions serveur et lien réseau direct |
-| **Traduction** | Traduire la piste en français, traduire un SRT hors ligne, ouvrir le guide des modèles, comparer le calcul local |
-| **Paramètres** | Panneau complet Voix et confort, accès directs à ses huit rubriques, aide |
+## Installer ou mettre à jour
 
-Sur petit écran ou en grande police, faire défiler le contenu. L’onglet, le défilement et le plein écran sont des choix d’affichage, pas des permissions de relancer une lecture interrompue.
+L’application fonctionne sur Android 8 ou plus récent. Elle est publiée sur la [page des versions](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/latest).
 
-## Première lecture
+1. Sur le téléphone, ouvrez la page des versions et téléchargez le fichier **SousTitresVoix-1.1.2.apk**, dans la liste « Assets ».
+2. Ouvrez le fichier. Si Android affiche « Pour votre sécurité, votre téléphone n’est pas autorisé à installer des applications inconnues », touchez **Paramètres**, activez l’autorisation pour l’application qui ouvre le fichier, puis revenez en arrière.
+3. Touchez **Installer**, puis **Ouvrir**.
 
-1. Dans **Paramètres → Voix**, sélectionner le moteur vocal propre au lecteur, puis une voix installée et disponible. Ce choix ne change pas le moteur de TalkBack. Faire l’essai vocal.
-2. Dans **Synchronisation**, choisir **Lecture intégrale** et un mode **Confort** ou **Adaptatif**.
-3. Dans **Accueil**, lancer la démonstration synthétique : les textes, le son et la mire permettent de vérifier le parcours sans utiliser un film personnel.
-4. Ouvrir la vidéo, sélectionner la piste textuelle et vérifier sa langue. Ajouter un SRT, VTT ou ASS/SSA si nécessaire. Une piste de sous-titres audio/graphique n’est pas une piste textuelle.
-5. Appuyer sur **Lire**. La restauration d’une séance commence en pause.
+**Pour mettre à jour**, installez la nouvelle version par-dessus l’ancienne. Ne désinstallez pas l’application : vous perdriez vos réglages, vos séances et vos préparations. Toutes les versions publiées depuis la 0.4.0 portent la même signature et se mettent à jour entre elles. L’ancienne version 0.3.2 est une application distincte, avec ses propres données.
 
-La vidéo reste liée à sa source : une séance et une préparation vocale ne copient pas son fichier. Si l’accès disparaît, utiliser le parcours de réparation et sélectionner la même édition. Un titre ou une durée proches ne prouvent pas l’identité d’un montage. Lorsque l’explorateur et le sélecteur Android fournissent des métadonnées non comparables, le lecteur demande **Confirmer la même vidéo** avant de transférer position, pistes, traduction et synchronisation. En cas de doute, conserver la séance actuelle ; la confirmation de l’utilisateur n’est pas une preuve cryptographique d’identité.
+**Vérifier le fichier (facultatif).** Le fichier **SHA256SUMS**, publié à côté de l’APK, contient son empreinte. Une personne qui maîtrise ces outils peut comparer cette empreinte avec celle du fichier téléchargé et contrôler sa signature avec `apksigner`. Le texte de chaque version sur GitHub indique l’empreinte du certificat attendu.
 
-## Lecture intégrale, Confort et Adaptatif
+## Se repérer dans l’application
 
-| Choix | Effet |
-| --- | --- |
-| **Lecture intégrale** | Préserve les occurrences extraites : dialogues, panneaux, chansons, indications, chevauchements et répétitions distinctes ; neutralise les filtres d’exclusion concernés |
-| **Confort** | La vidéo attend lorsque la voix doit terminer |
-| **Adaptatif** | Conserve le débit de base si possible, accélère jusqu’au plafond choisi, puis attend si nécessaire |
-| **Compréhension confortable** | Base 100 %, plafond 140 %, pause de 350 ms après une phrase |
-| **Compréhension équilibrée** | Base 100 %, plafond 180 %, aucune pause ajoutée |
-| **Pauses rares** | Base 100 %, plafond 220 %, aucune pause ajoutée ; attente toujours possible |
-| **Continu** | Choix distinct confirmé pouvant couper une phrase pour suivre la vidéo ; désactive la lecture intégrale |
+L’écran principal comporte quatre onglets, en bas :
 
-Deux répliques identiques à deux instants différents restent deux occurrences. Un panneau persistant ne doit pas être relu à chaque dialogue superposé. Une traduction déjà calculée peut être réutilisée ; son occurrence doit encore être vocalisée.
+- **Accueil** : la vidéo, les boutons **Lire** et **Pause**, l’avance et le retour, le plein écran, l’ouverture d’une vidéo, la démonstration intégrée, le choix des pistes audio et de sous-titres, l’ajout d’un fichier de sous-titres, la répétition de la dernière phrase et la reprise de la voix.
+- **Explorer** : vos fichiers sur le téléphone et la carte SD, le sélecteur de fichiers Android, les serveurs et les liens internet.
+- **Traduction** : traduire la piste de sous-titres en français, ou traduire un fichier SRT sans vidéo.
+- **Paramètres** : tous les réglages, rangés en huit rubriques, avec une recherche.
 
-**Pause utilisateur est prioritaire.** Un déplacement, un changement de média/piste, une fermeture ou une erreur invalident les retours anciens et les autorisations de reprise correspondantes. Répéter une phrase ou relire une interruption sont des actions explicites. Une fin de traduction ne donne pas une permission générale de lancer la vidéo.
+Changer d’onglet ne met pas la vidéo en pause et ne la relance pas. En grande police ou sur un petit écran, faites défiler le contenu de chaque page.
 
-Le **Bilan de vocalisation**, dans Diagnostic, indique si l’inventaire de la piste est complet. Il distingue les occurrences attendues, les fins confirmées par la voix, le passage courant, l’historique et les plages dépassées. Dans **Répliques restantes**, choisir une réplique, les répliques dépassées ou la lecture de toutes les restantes. L’image reste en pause pendant le rattrapage. Une réplique exclue volontairement par un réglage est comptée à part, comme « exclue » : elle n’empêche ni la confirmation de la couverture, ni la relecture des autres répliques restantes.
+## Choisir la voix
 
-Les fichiers SRT et WebVTT sont réparés sans perte avant leur lecture : une ligne vide dans une réplique, un séparateur oublié, un mot entre chevrons ou un minutage écrit avec un point ne font plus disparaître de texte. Un bloc vraiment illisible, ou une ligne ASS mal formée, provoque une erreur explicite au lieu d’une couverture annoncée comme complète.
+1. Ouvrez **Paramètres**, puis **Voix**.
+2. Choisissez le moteur vocal, puis une voix française installée sur le téléphone.
+3. Touchez l’essai vocal pour l’écouter. Réglez la vitesse si besoin.
 
-Pour une piste WebVTT HLS/DASH finie prise en charge, **Lire** attend le premier segment de sous-titres validé puis démarre. Les segments suivants sont préparés en arrière-plan. Chaque occurrence source garde son identité et son minutage. L’image attend à la limite de la plage vérifiée ou lorsque la voix doit finir une réplique. Le bilan reste partiel pendant la préparation et devient complet lorsque le dernier segment a été validé. Une configuration HLS/DASH hors périmètre provoque une erreur et une pause explicites.
+Cette voix est celle qui lit les sous-titres. Elle ne change pas la voix de TalkBack. Pour installer d’autres voix, consultez le [catalogue des moteurs vocaux](VOIX_CATALOGUE_2026.md) ; les offres et les voix disponibles évoluent, vérifiez-les auprès de chaque éditeur.
 
-Dans un conteneur réseau progressif, les occurrences sont planifiées depuis les limites temporelles extraites. Chaque occurrence reçue garde son identité, y compris une réplique brève, répétée ou arrivée après son début prévu. Les occurrences reçues après la fin de l’image peuvent encore être vocalisées tant que l’intention Lire reste valide. RTSP et les directs conservent une couverture limitée aux événements reçus.
+## Regarder une vidéo
 
-Les fichiers locaux, la traduction, une synchronisation corrigée, l’association de deux pistes et la reprise exacte d’une réplique interrompue conservent leur indexation complète préalable. L’image peut attendre une traduction ou la fin d’une réplique longue. Le journal contient les états et les identifiants hachés. Une fin confirmée par le moteur reste distincte d’un essai d’écoute sur ton périphérique audio.
+1. Pour une première écoute, dans **Accueil**, lancez **Essai intégré : sous-titres et mire de cadrage**. Cette démonstration permet de tout vérifier sans vos propres vidéos.
+2. Ouvrez une vidéo avec le sélecteur Android ou depuis **Explorer**.
+3. Choisissez la piste de sous-titres et vérifiez sa langue. Si la vidéo n’en a pas, ajoutez un fichier **SRT**, **VTT** ou **ASS/SSA**.
+4. Touchez **Lire**.
 
-## Panneaux et OCR
+Avant de commencer, l’application lit tous les sous-titres de la piste pour savoir combien de répliques elle doit prononcer. Sur un long film, cette préparation peut prendre quelques instants.
 
-Dans le choix de piste de sous-titres, ouvrir **Panneaux et OCR**. Pour des panneaux dans une seconde piste textuelle, sélectionner **Ajouter une piste de panneaux**. La voix conserve les événements des deux pistes.
+Les fichiers de sous-titres mal formés sont réparés sans perdre de texte : ligne vide au milieu d’une réplique, séparation oubliée entre deux répliques, mot entre chevrons comme « <Jean> », minutage écrit avec un point. Si un passage reste vraiment illisible, l’application l’annonce par un message au lieu de l’ignorer.
 
-Pour une piste PGS ou VobSub, importer un fichier `.traineddata` correspondant à la langue avec **Importer un modèle OCR local**, puis préparer la piste image. Vérifier et corriger les textes proposés avant de les employer en sous-titres. Les modèles sont conservés dans l’espace privé de l’application. Le calcul de reconnaissance est local.
+**Pause est toujours prioritaire.** Après une pause, la vidéo ne repart que si vous touchez **Lire**. Avancer ou reculer dans la vidéo, changer de piste ou de vidéo arrête la phrase en cours.
 
-La reconnaissance du texte incrusté peut examiner un instant ou échantillonner un intervalle d’un média local. L’échantillonnage donne une couverture partielle et des horaires à vérifier, notamment pour les textes brefs. La piste textuelle issue de la relecture a son propre inventaire.
+Pour réentendre la dernière phrase, utilisez **Répéter** dans l’onglet Accueil.
+
+## Choisir comment la voix suit la vidéo
+
+Ces choix se trouvent dans **Paramètres**, rubrique **Synchronisation**.
+
+**Lecture intégrale** est activée par défaut. Elle garantit que chaque sous-titre est lu : dialogues, panneaux, chansons, indications entre crochets, répliques simultanées et répétitions. Les exclusions décrites plus bas sont alors désactivées.
+
+Les modes de lecture :
+
+- **Confort** : la vidéo attend que la voix ait fini sa phrase. C’est le mode le plus simple.
+- **Adaptatif** : la voix accélère jusqu’à une limite que vous choisissez, puis la vidéo attend si c’est encore nécessaire.
+- **Continu** : la vidéo ne s’arrête jamais, quitte à couper une phrase. Ce mode désactive la lecture intégrale et demande une confirmation.
+
+Des préréglages prêts à l’emploi, tous en mode Adaptatif avec Lecture intégrale :
+
+- **Préréglage : compréhension confortable** : vitesse normale, accélération jusqu’à 140 %, courte pause de 350 millisecondes après chaque phrase.
+- **Préréglage : compréhension équilibrée** : accélération jusqu’à 180 %, sans pause ajoutée.
+- **Préréglage : pauses rares** : accélération jusqu’à 220 %, sans pause ajoutée ; la vidéo peut encore attendre.
+
+**Exclure certains textes.** Si vous ne voulez pas entendre les indications entre crochets, comme « [musique] », les noms de personnages, les chansons ou les notes, décochez d’abord **Lecture intégrale**, puis cochez les exclusions dans **Sous-titres**. Attention : sans Lecture intégrale, l’application ne vérifie plus que toutes les répliques ont été lues et ne rattrape plus automatiquement une réplique manquée.
+
+Quand vous rouvrez une vidéo, les réglages enregistrés avec elle sont restaurés. Si cela change la Lecture intégrale, les exclusions ou le mode, un message vous le signale, car ces réglages restent ensuite actifs pour les vidéos suivantes.
+
+## Vérifier que tout a été lu : le bilan
+
+À la fin de la vidéo, un message indique si toutes les répliques ont été lues, ou combien restent à écouter.
+
+Le **Bilan de vocalisation : occurrences, erreurs et intégrité**, dans **Paramètres → Diagnostic**, donne le détail : nombre de répliques attendues, répliques terminées, répliques interrompues, exclues ou passées lors d’une avance rapide. Le bouton **Répliques restantes** permet d’écouter une réplique précise, celles qui ont été dépassées, ou toutes celles qui restent. Pendant cette écoute, la vidéo reste en pause.
+
+Une réplique exclue volontairement par vos réglages est comptée à part, comme « exclue ». Elle n’empêche pas de confirmer que tout le reste a été lu.
+
+## Traduire les sous-titres
+
+Dans l’onglet **Traduction**, choisissez :
+
+- ce que vous traduisez : la piste de la vidéo ouverte, ou un fichier SRT seul ;
+- le moteur : un modèle sur le téléphone, Google ML Kit sur le téléphone, ou un service en ligne (Google, Azure, DeepL, LibreTranslate) ;
+- la langue d’origine.
+
+Rien n’est envoyé ni calculé avant votre confirmation. Deux façons de traduire :
+
+- **Traduction complète**, le choix par défaut : toute la piste est traduite avant la lecture.
+- **Traduction progressive : regarder pendant la traduction** : la lecture commence après environ 30 secondes de texte traduit (réglable de 10 à 120 secondes). Si la traduction prend du retard, la vidéo attend ; elle ne saute jamais une réplique et ne lit jamais le texte d’origine à la place.
+
+Une traduction interrompue reprend là où elle s’était arrêtée. Vous pouvez exporter le résultat en fichier SRT ou VTT ; le fichier d’origine n’est jamais modifié. L’affichage peut montrer l’original, le français, les deux, ou rien.
+
+Les services en ligne peuvent imposer des quotas, des refus temporaires ou une facturation, même après une annulation. Consultez le [guide des moteurs de traduction](GUIDE_MOTEURS_TRADUCTION.md) et [les limites des services gratuits](TRADUCTION_GRATUITE_ET_LIMITES.md). Pour traduire sur le téléphone avec un modèle, lisez le [guide des modèles](modeles-traduction.md).
+
+## Sous-titres en images et panneaux
+
+Certains sous-titres, notamment sur les Blu-ray (formats PGS et VobSub), sont des images et non du texte. Pour les faire lire :
+
+1. Dans le choix de piste de sous-titres, ouvrez **Panneaux et OCR**.
+2. Touchez **Importer un modèle OCR local** et choisissez un fichier `.traineddata` de la bonne langue.
+3. Préparez la piste en images. L’application propose un texte pour chaque image.
+4. Relisez et corrigez chaque texte, puis validez.
+
+La reconnaissance se fait sur le téléphone. Elle peut manquer une ligne en italique, peu contrastée ou un second texte du même écran : comparez avec la vidéo quand c’est possible. Chaque texte d’un même écran (par exemple un panneau en haut et un dialogue en bas) est proposé séparément.
+
+Pour des panneaux fournis dans une seconde piste de sous-titres, touchez **Ajouter une piste de panneaux** : les deux pistes sont lues ensemble.
+
+## Décaler les sous-titres
+
+Si les sous-titres arrivent trop tôt ou trop tard, ouvrez **Paramètres → Synchronisation → Décalage, dérive et calibration des sous-titres**.
+
+- **Décalage global** : une valeur positive retarde les sous-titres.
+- **Décalage de narration** : décale seulement la voix, de −60 000 à +60 000 millisecondes.
+- **Deux repères** : corrige un décalage qui grandit au fil du film.
+- **Portions** : corrige une scène ajoutée ou supprimée, sans perdre de texte.
+
+Utilisez **Prévisualiser**, puis **Conserver**, ou **Annuler** pour revenir en arrière. Les répliques encore à lire au moment du changement sont conservées et lues avant les suivantes.
+
+## Reprendre plus tard
+
+Quand vous rouvrez une vidéo, l’application retrouve votre position, vos pistes, votre voix, vos réglages et votre synchronisation. Elle commence toujours en pause. Choisissez **Reprendre**, ou **Relire la dernière réplique avant de reprendre**.
+
+Si le fichier a été déplacé ou si la carte SD a été retirée, un parcours de réparation vous aide à retrouver la même vidéo. Si l’application ne peut pas être sûre qu’il s’agit du même montage, elle vous demande de le confirmer.
+
+## Préparer à l’avance et écouter hors ligne
+
+L’application prépare la voix des répliques à venir pour éviter les attentes. Le profil de préparation se règle dans **Paramètres → Stockage** :
+
+- **Économie** : 64 Mo, 15 secondes d’avance.
+- **Équilibré** (par défaut) : 512 Mo, 2 minutes d’avance.
+- **Intensif** : 2 Go, 5 minutes d’avance.
+- **Cache ample** : 8 Go, 15 minutes d’avance.
+
+**Conserver pour une écoute hors ligne** prépare toute la voix d’un film à l’avance. L’application estime d’abord l’espace nécessaire, puis vous demande confirmation. Le film est « prêt hors ligne » seulement quand toutes les répliques, et leur traduction si vous en utilisez une, ont été préparées et vérifiées. La vidéo elle-même doit rester accessible : pour une vidéo sur internet, la voix préparée ne rend pas le film disponible sans connexion. Vous pouvez supprimer séparément la voix, les textes et l’index.
+
+Restez dans l’application pendant ces préparations : le travail en arrière-plan n’est pas garanti par Android.
 
 ## Trouver et modifier un réglage
 
-Le panneau complet conserve huit rubriques : **Voix, Synchronisation, Traduction, Sous-titres, Image, Son, Stockage et Diagnostic**. La recherche ignore les accents et filtre les commandes réelles de toutes les rubriques. Chercher par exemple `vitesse`, `bandes noires`, `préparation` ou `traduction`. Effacer la recherche ou choisir une rubrique revient à sa liste.
+Les huit rubriques de **Paramètres** sont : **Voix, Synchronisation, Traduction, Sous-titres, Image, Son, Stockage** et **Diagnostic**. La recherche ignore les accents : tapez par exemple « vitesse », « bandes noires » ou « traduction ».
 
-Les réglages prennent effet immédiatement. **Fermer** les conserve ; **Annuler modifications** restaure les paramètres présents à l’ouverture du panneau. L’annulation ne retire pas un fichier exporté, ne rétablit pas une préparation supprimée et ne rembourse pas un appel déjà confirmé.
-
-Les réglages dotés de boutons de pas proposent **Minimum** et **Maximum**, avec les mêmes bornes que la saisie précise. Ils ne changent pas de profil, ne lancent pas de calcul et ne dépassent pas une borne existante. Une saisie invalide doit rester signalée sans remplacer le réglage. Les champs libres, tels qu’un chemin serveur ou une clé, ne deviennent pas des curseurs.
-
-Pour les couches GPU, **−1 signifie « toutes »** ; ce choix spécial reste distinct du maximum numérique 1 024. Il ne signifie pas que toutes les opérations sont effectivement accélérées ni que le matériel possède autant de couches disponibles.
-
-## Traduire une piste ou un SRT
-
-Dans **Traduction**, choisir le parcours vidéo ou SRT autonome, le fournisseur, les langues et les options. L’indexation et l’estimation seules n’envoient pas le texte. La confirmation autorise les appels ou le calcul choisi. Pour GGUF, commencer par le [guide des modèles](modeles-traduction.md) ; pour les comptes et options des fournisseurs, consulter le [guide des moteurs](GUIDE_MOTEURS_TRADUCTION.md), daté et soumis aux conditions actuelles du fournisseur.
-
-- **Préparation complète** : attend la traduction validée de toute la piste avant de la déclarer complète.
-- **Traduction progressive** : publie seulement les préfixes validés. Le tampon initial est de **30 secondes**, réglable de **10 à 120 secondes**. À la première occurrence indisponible, le lecteur attend.
-- **Reprise** : réutilise les résultats validés et identifiés. Un résultat interrompu, incomplet ou tronqué ne devient pas une traduction terminée.
-- **Export SRT/VTT** : demande une destination dans le sélecteur Android et crée un fichier UTF-8 distinct ; l’original est conservé.
-
-La reprise automatique après une attente progressive n’est possible que si l’attente appartient encore à cette traduction et si l’intention **Lire** demeure valide. Une Pause volontaire l’annule. L’affichage peut conserver l’original, montrer le français, combiner les deux ou masquer les textes selon le choix proposé ; la narration utilise le résultat validé.
-
-Un fournisseur peut imposer quotas, refus temporaires et facturation. L’application borne ses reprises, respecte `Retry-After` et conserve les résultats déjà validés. Elle ne peut promettre un accès gratuit permanent ni l’absence de blocage. Des caractères déjà traités peuvent être facturés même après annulation. Aucun changement opaque de fournisseur ne doit masquer un refus.
-
-## Anticipation et conservation hors ligne
-
-Le **cache vocal** évictable sert à anticiper ; **Conserver pour une écoute hors ligne** prépare des ressources durables par œuvre, avec vérification et suppression explicites.
-
-| Profil | Cache | Anticipation estimée | Segments maximum |
-| --- | --- | --- | --- |
-| Économie | 64 Mio | 15 s | 32 |
-| Équilibré, nouveau réglage initial | 512 Mio | 120 s | 256 |
-| Intensif | 2 048 Mio | 300 s | 1 024 |
-| Cache ample | 8 Gio | 900 s | 4 096 |
-
-Les bornes manuelles sont **16 à 8 192 Mio**, **1 à 4 096 segments**, **5 à 7 200 secondes**. Elles plafonnent la préparation ; elles ne réservent pas immédiatement cette mémoire et ne règlent pas le processeur d’un moteur vocal tiers. Les préférences existantes sont conservées à la mise à jour.
-
-Dans **Stockage → Préparation conservée et stockage hors ligne**, examiner espace estimé/disponible, segments et couverture temporelle, puis confirmer. L’estimation ne lance pas de synthèse. Une annulation conserve les éléments déjà produits pour une reprise ultérieure ; la narration courante reste prioritaire et une température sévère peut suspendre la préparation.
-
-**Prêt hors ligne** exige l’index complet, la traduction complète lorsqu’elle est utilisée et tous les fichiers vocaux nécessaires réellement vérifiés. Une source partielle ne peut pas obtenir cet état. La vidéo doit rester accessible. Pour une source réseau, la conservation de la voix ne rend pas automatiquement le film disponible sans réseau. Le gestionnaire permet de supprimer séparément voix, textes et index.
-
-## Séances et synchronisation
-
-Une séance peut conserver position, pistes, fichier externe, voix/moteur, mode, paramètres, image, synchronisation et dernières occurrences terminées/interrompues. À la réouverture, pistes et ressources sont vérifiées ; choisir **Reprendre** ou **Relire la dernière réplique avant de reprendre**. La relecture laisse ensuite la vidéo en pause.
-
-Si la file vocale n’était pas terminée, Reprendre retrouve son premier événement dans la piste exacte et revient au début corrigé de cette occurrence. Un déplacement volontaire annule ce repère. Si la piste ou la traduction manque, la vidéo reste en pause avec explication.
-
-Dans **Synchronisation → Décalage, dérive et calibration des sous-titres** :
-
-| Correction | Utilisation |
-| --- | --- |
-| Décalage global | Positif pour retarder les sous-titres |
-| Décalage de narration | Correction propre à la voix, −60 000 à +60 000 ms |
-| Deux repères source/vidéo | Corriger une dérive régulière |
-| Repères supplémentaires | Interpolation continue ; temps source et vidéo strictement croissants |
-| Portions | Scènes ajoutées/supprimées ; début, fin et décalage signé, sans suppression des textes |
-
-Utiliser l’aperçu puis valider, ou Annuler pour retrouver la correction d’ouverture. Les identités sont conservées. Une réplique traversant une limite de portion garde sa durée et le décalage de son début ; les chevauchements ne suppriment pas leurs textes. Une différence de montage peut néanmoins exiger une vérification manuelle.
+Les réglages s’appliquent immédiatement. **Fermer** les garde ; **Annuler modifications** rétablit les valeurs présentes à l’ouverture. Les réglages numériques ont des boutons **Moins** et **Plus**, **Minimum** et **Maximum**, et une saisie précise au clavier. Une valeur invalide est signalée et n’est pas appliquée.
 
 ## Image et son
 
-Les [commandes d’image](INTERFACE_IMAGE_ETAPE_4.md) distinguent étirement intégral, zoom, déplacement, bandes, contraste et luminosité. L’étirement conserve le cadre avec proportions modifiées. La protection du cadre empêche les transformations accidentelles ; retirer des marges demande aperçu et confirmation. Les protections HDR/Dolby Vision restent appliquées.
+**Image** : plein écran, zoom, déplacement, suppression des bandes noires, contraste et luminosité. Une protection empêche les modifications accidentelles du cadre ; retirer des marges demande une confirmation. Détails dans [les commandes d’image](historique/INTERFACE_IMAGE_ETAPE_4.md).
 
-Les [commandes audio](COMMANDES_AUDIO_ETAPE_5.md) règlent le film, la voix, les fondus et l’atténuation pendant la narration. L’[audio expert](AUDIO_EXPERT_ETAPE_6.md) ajoute préampli, égaliseur, balance, mono et limiteur sur les formats PCM16 mono/stéréo compatibles. Ces traitements du film restent séparés du TTS. Ils ne démontrent ni passthrough, ni normalisation perceptive, ni niveau acoustique final du casque.
+**Son** : volume du film et de la voix, baisse automatique du son du film pendant la voix, fondus. Le mode **audio expert** ajoute un égaliseur, la balance, le mode mono et un limiteur. Détails dans [les commandes audio](historique/COMMANDES_AUDIO_ETAPE_5.md) et [l’audio expert](historique/AUDIO_EXPERT_ETAPE_6.md).
 
-## Dépannage
+## En cas de problème
 
-| Observation | Vérification utile |
-| --- | --- |
-| Pas de voix | Voix installée, langue, essai vocal, volume et erreurs du moteur |
-| Texte visible mais non vocalisé | Piste réellement textuelle, choix de piste, état de l’index et bilan des occurrences |
-| Attente de traduction | Préfixe validé, connexion/fournisseur, résultat de la tâche ; ne pas contourner en sautant une occurrence |
-| Source réseau lisible mais index absent | [Limites HLS/DASH/RTSP](sources-medias.md#lecture-indexation-et-vocalisation) et capacité du serveur à repositionner |
-| Accès au fichier perdu | Autorisation Android, média déplacé, SD démontée ou connexion supprimée ; parcours de réparation |
-| Modèle lent ou interrompu | Rapport exact demandé/effectif/observé, mémoire, thermique, phases ; [diagnostic GGUF](modeles-traduction.md#lire-les-mesures-et-les-erreurs) |
-| PGS, VobSub ou texte incrusté | OCR absent ; fournir une piste textuelle externe |
+- **Aucune voix** : vérifiez qu’une voix est installée et choisie dans **Paramètres → Voix**, faites l’essai vocal, vérifiez le volume.
+- **Un texte est affiché mais pas lu** : vérifiez que la piste choisie est bien une piste de texte, puis consultez le bilan dans **Diagnostic**.
+- **Un symbole seul, comme « ... » ou « ♪ »**, que la voix ne sait pas prononcer, est passé sans bloquer la lecture.
+- **La voix prononce mal certains mots** : la langue de la piste est peut-être différente de celle de la voix. L’application vous le signale ; choisissez une voix de cette langue ou activez la traduction.
+- **La vidéo attend une traduction** : vérifiez la connexion ou le service choisi. L’application attend plutôt que de sauter une réplique.
+- **Le fichier n’est plus accessible** : la carte SD a peut-être été retirée ou le fichier déplacé ; utilisez le parcours de réparation.
+- **Sous-titres en images** : préparez-les avec la reconnaissance de texte, ou ajoutez un fichier de sous-titres texte.
+- **Vidéo sur internet sans vérification complète** : certains flux ne le permettent pas ; voir [les sources réseau](sources-medias.md#lecture-indexation-et-vocalisation).
 
-Rester dans l’application pendant les traitements : l’arrière-plan durable n’est pas garanti. Les essais sur émulateur ne remplacent pas l’écoute d’une vraie voix, TalkBack, Bluetooth et une longue séance sur l’appareil cible.
+Si le problème persiste, [signalez-le](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose) en indiquant la version, votre téléphone, la voix utilisée et les étapes. N’envoyez jamais de vidéo personnelle ni de mot de passe.
