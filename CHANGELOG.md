@@ -1,6 +1,8 @@
 # Journal des changements
 
-[Accueil](README.md) · [Documentation](docs/README.md) · [Versions et branches](docs/HISTORIQUE_BRANCHES.md) · [Validation](TESTING.md)
+[Accueil](README.md) · [Documentation](docs/README.md) · [Versions et branches](docs/historique/HISTORIQUE_BRANCHES.md) · [Validation](TESTING.md)
+
+Ce journal résume les changements de chaque version, de la plus récente à la plus ancienne. Pour utiliser l’application, commencez par le [guide d’utilisation](docs/guide-utilisateur.md) ; chaque version renvoie à ses notes détaillées.
 
 ## 1.1.2 — aucune réplique perdue en silence
 
@@ -56,7 +58,7 @@ VersionCode **22**, identité Traduction et certificat durable conservés. [Note
 
 ## 0.5.14-hexagon — stabilité, mémoire et NPU Qualcomm Hexagon/HTP publiés
 
-VersionCode **21**, identité Traduction et certificat durable conservés. [Guide](docs/NPU_HEXAGON_0514.md) · [Notes, preuves et limites observées](docs/releases/0.5.14-hexagon.md). La PR #30 a été fusionnée après 938 tests réussis ; reconstruction, signature et téléchargement public ont ensuite été vérifiés. Les refus de chargement observés sur le téléphone motivent les corrections de la 0.5.15.
+VersionCode **21**, identité Traduction et certificat durable conservés. [Guide](docs/historique/NPU_HEXAGON_0514.md) · [Notes, preuves et limites observées](docs/releases/0.5.14-hexagon.md). La PR #30 a été fusionnée après 938 tests réussis ; reconstruction, signature et téléchargement public ont ensuite été vérifiés. Les refus de chargement observés sur le téléphone motivent les corrections de la 0.5.15.
 
 - Garde mémoire commune, estimation et ventilation natives, mesures bornées et diagnostic distinguant un refus préventif d’une allocation réellement échouée.
 - Causes d’interruption et sorties des deux processus conservées ; tâche SRT retenue, attente thermique/mémoire annulable et récupération bornée après acquittement de libération.
@@ -69,7 +71,7 @@ VersionCode **21**, identité Traduction et certificat durable conservés. [Guid
 
 ## 0.5.13-memory — candidate de mémoire et de reprise du calcul local
 
-VersionCode **20**, identité Traduction et certificat durable conservés. [Guide](docs/TRADUCTION_RUNTIME_0513.md) · [Notes et limites](docs/releases/0.5.13-memory.md). La 0.5.2 reste la dernière stable recommandée. La validation complète et la publication de cette candidate doivent encore être établies.
+VersionCode **20**, identité Traduction et certificat durable conservés. [Guide](docs/historique/TRADUCTION_RUNTIME_0513.md) · [Notes et limites](docs/releases/0.5.13-memory.md). La 0.5.2 reste la dernière stable recommandée. La validation complète et la publication de cette candidate doivent encore être établies.
 
 - Réutilisation par session des buffers de tokens/caractères et du sélecteur greedy ; remise à zéro du sélecteur avant chaque génération, sans remplacement des poids ni modification volontaire du choix des tokens.
 - Invalidation du cache natif par remise à zéro de ses positions logiques, sans effacement physique systématique des données ; libération du contexte sans remise à zéro juste avant destruction. La réévaluation exacte reste requise quand le préfixe ne peut pas être réutilisé.
@@ -83,7 +85,7 @@ VersionCode **20**, identité Traduction et certificat durable conservés. [Guid
 
 La [préversion 0.5.12-runtime](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/tag/v0.5.12-runtime) est publiée au commit `9f19792656b6a274297a3e23c2d142ddfdb33acc`. Les paragraphes suivants conservent la description de sa préparation ; leurs attentes historiques ne constituent pas les résultats de la 0.5.13.
 
-VersionCode **19**, identité Traduction et certificat durable conservés. [Guide](docs/TRADUCTION_RUNTIME_0512.md) · [Notes et limites](docs/releases/0.5.12-runtime.md). La 0.5.2 reste la dernière stable. Les preuves de cette candidate doivent être établies avant distribution.
+VersionCode **19**, identité Traduction et certificat durable conservés. [Guide](docs/historique/TRADUCTION_RUNTIME_0512.md) · [Notes et limites](docs/releases/0.5.12-runtime.md). La 0.5.2 reste la dernière stable. Les preuves de cette candidate doivent être établies avant distribution.
 
 - Profil Qwen3.5 instruct avec encadrement explicite de réponse sans raisonnement ; priorité des familles spécialisées et refus des marqueurs réservés conservés.
 - Moteur Vulkan facultatif sur ARM64 et choix explicite du GPU dans le comparatif ; OpenCL reste disponible et le CPU doit rester indépendant de l’initialisation des pilotes GPU.
@@ -95,7 +97,7 @@ VersionCode **19**, identité Traduction et certificat durable conservés. [Guid
 
 ## 0.5.11-models — compatibilité des modèles GGUF publiée
 
-VersionCode **18**, identité Traduction et certificat durable conservés. [Guide](docs/COMPATIBILITE_GGUF_0511.md) · [Notes et limites](docs/releases/0.5.11-models.md). La 0.5.2 reste la dernière stable. La [PR #27](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/27) a réussi **823 tests avant fusion**, dont 112 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés.
+VersionCode **18**, identité Traduction et certificat durable conservés. [Guide](docs/historique/COMPATIBILITE_GGUF_0511.md) · [Notes et limites](docs/releases/0.5.11-models.md). La 0.5.2 reste la dernière stable. La [PR #27](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/27) a réussi **823 tests avant fusion**, dont 112 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés.
 
 - Ajout du profil **Index-Translate**, distinct de TranslateGemma et Hy-MT ; l’architecture native seule ne détermine pas les consignes de traduction.
 - En mode automatique, conservation des familles spécialisées reconnues puis prise en charge du gabarit de conversation intégré des autres GGUF instruct nativement compatibles.
@@ -106,7 +108,7 @@ VersionCode **18**, identité Traduction et certificat durable conservés. [Guid
 
 ## 0.5.10-quality — qualité et fiabilité de la traduction locale publiées
 
-VersionCode **17**, identité Traduction et certificat durable conservés. [Guide](docs/TRADUCTION_QUALITE_0510.md) · [Notes et limites](docs/releases/0.5.10-quality.md). La 0.5.2 reste la dernière stable. La [PR #26](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/26) a réussi **800 tests avant fusion**, dont 111 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés.
+VersionCode **17**, identité Traduction et certificat durable conservés. [Guide](docs/historique/TRADUCTION_QUALITE_0510.md) · [Notes et limites](docs/releases/0.5.10-quality.md). La 0.5.2 reste la dernière stable. La [PR #26](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/26) a réussi **800 tests avant fusion**, dont 111 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés.
 
 - Stratégies de contexte explicites : deux échanges récents par défaut, occurrence isolée ou blocs de six occurrences ; comparaison sur GPU des 32 occurrences de référence ou de 18 phrases inédites, avec critères de relecture séparés et sans classement automatique de fidélité.
 - Export TXT intégral des rapports du comparatif après fin ou arrêt, utile lorsque la copie dépasse la capacité protégée du presse-papiers ; aucun texte de traduction n’est tronqué.
@@ -120,7 +122,7 @@ VersionCode **17**, identité Traduction et certificat durable conservés. [Guid
 
 ## 0.5.9-local — traduction locale et cache publiés
 
-VersionCode **16**, identité Traduction et certificat durable conservés. [Guide](docs/TRADUCTION_LOCALE_059.md) · [Notes et limites](docs/releases/0.5.9-local.md). La 0.5.2 reste la dernière stable. La [PR #25](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/25) a réussi **741 tests avant fusion**, dont 110 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés.
+VersionCode **16**, identité Traduction et certificat durable conservés. [Guide](docs/historique/TRADUCTION_LOCALE_059.md) · [Notes et limites](docs/releases/0.5.9-local.md). La 0.5.2 reste la dernière stable. La [PR #25](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/25) a réussi **741 tests avant fusion**, dont 110 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés.
 
 - Alignement de la séparation instruction/source TranslateGemma sur le template épinglé ; rendu cohérent du contexte personnel dans les tours historiques.
 - Conservation entière des paires source/traduction du contexte récent, sans coupe indépendante à 300 points de code. En cas de manque de place, retrait de paires historiques entières avant subdivision éventuelle de la source courante conservée intégralement.
@@ -131,7 +133,7 @@ VersionCode **16**, identité Traduction et certificat durable conservés. [Guid
 
 ## 0.5.8-benchmark — comparatif GGUF étendu publié
 
-VersionCode **15**, identité Traduction et certificat durable conservés. [Guide](docs/COMPARATIF_LOCAL_058.md) · [Notes et limites](docs/releases/0.5.8-benchmark.md). La 0.5.2 reste la dernière stable. La [PR #24](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/24) a réussi **724 tests avant fusion**, dont 110 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés.
+VersionCode **15**, identité Traduction et certificat durable conservés. [Guide](docs/historique/COMPARATIF_LOCAL_058.md) · [Notes et limites](docs/releases/0.5.8-benchmark.md). La 0.5.2 reste la dernière stable. La [PR #24](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/24) a réussi **724 tests avant fusion**, dont 110 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés.
 
 - Série intégrée de 32 occurrences synthétiques, 29 textes distincts : dialogues, panneaux, nombres, noms propres, phrases longues et répétitions légitimes avec identifiants et minutages conservés.
 - Ordre CPU/GPU sélectionnable ; modèle conservé pendant chaque série, libération confirmée avant le mode suivant et réouverture facultative mesurée sur une occurrence.
@@ -142,7 +144,7 @@ VersionCode **15**, identité Traduction et certificat durable conservés. [Guid
 
 ## 0.5.7-directcl — accès OpenCL direct publié
 
-VersionCode **14**, identité Traduction et certificat durable conservés. [Guide](docs/OPENCL_DIRECT_057.md) · [Notes et limites](docs/releases/0.5.7-directcl.md). La 0.5.2 reste la dernière stable. La [PR #23](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/23) a réussi **708 tests avant fusion**, dont 110 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés. Le rapport reçu du téléphone sous Android 17 a confirmé du calcul sur Adreno 840 ; il ne valide pas un film entier.
+VersionCode **14**, identité Traduction et certificat durable conservés. [Guide](docs/historique/OPENCL_DIRECT_057.md) · [Notes et limites](docs/releases/0.5.7-directcl.md). La 0.5.2 reste la dernière stable. La [PR #23](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/23) a réussi **708 tests avant fusion**, dont 110 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés. Le rapport reçu du téléphone sous Android 17 a confirmé du calcul sur Adreno 840 ; il ne valide pas un film entier.
 
 - Remplacement du chargeur ICD par une liaison directe facultative aux fonctions OpenCL du pilote fourni par le téléphone. L’extension ICD manquante n’est plus exigée pour ce parcours.
 - Conservation du CPU indépendant, des replis explicites, des contrôles de libération, des noyaux de calcul épinglés et des preuves d’exécution GPU réellement observées.
@@ -151,7 +153,7 @@ VersionCode **14**, identité Traduction et certificat durable conservés. [Guid
 
 ## 0.5.6-opencl — diagnostic GPU précis publié
 
-VersionCode **13**, identité Traduction et certificat durable conservés. [Guide du diagnostic](docs/DIAGNOSTIC_OPENCL_056.md) · [Notes et limites](docs/releases/0.5.6-opencl.md). La 0.5.2 reste la dernière stable. La [PR #22](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/22) a réussi **706 tests avant fusion**, dont 110 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés ; [preuves](docs/releases/0.5.6-opencl.md).
+VersionCode **13**, identité Traduction et certificat durable conservés. [Guide du diagnostic](docs/historique/DIAGNOSTIC_OPENCL_056.md) · [Notes et limites](docs/releases/0.5.6-opencl.md). La 0.5.2 reste la dernière stable. La [PR #22](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/22) a réussi **706 tests avant fusion**, dont 110 sur l’APK release sous Android 17. Reconstruction, signature et téléchargement public ont ensuite été vérifiés ; [preuves](docs/releases/0.5.6-opencl.md).
 
 - Transmission d’une cause technique bornée entre le calcul natif, le service Android et le rapport : étape, raison, statut OpenCL disponible, inventaire mesuré et durée, sans journal brut ni contenu personnel.
 - Distinction du pilote directement visible, de l’enregistrement ICD et du backend GPU reconnu. Une réponse d’échec réutilisée est signalée ; un échec rapide ne devient pas une mesure de performance GPU.
@@ -160,7 +162,7 @@ VersionCode **13**, identité Traduction et certificat durable conservés. [Guid
 
 ## 0.5.5-perf — performances GGUF locales publiées
 
-VersionCode **12**, identité Traduction et certificat durable conservés. [Guide des performances](docs/TRADUCTION_GGUF_055.md) · [Notes et limites](docs/releases/0.5.5-perf.md). La 0.5.2 reste la dernière stable. La [PR #21](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/21) a réussi **698 tests avant fusion**. Reconstruction, signature et téléchargement public ont ensuite été vérifiés ; [preuves](docs/releases/0.5.5-perf.md).
+VersionCode **12**, identité Traduction et certificat durable conservés. [Guide des performances](docs/historique/TRADUCTION_GGUF_055.md) · [Notes et limites](docs/releases/0.5.5-perf.md). La 0.5.2 reste la dernière stable. La [PR #21](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/21) a réussi **698 tests avant fusion**. Reconstruction, signature et téléchargement public ont ensuite été vérifiés ; [preuves](docs/releases/0.5.5-perf.md).
 
 - Optimisations CPU ARM64 et réutilisation exacte du préfixe de tokens pour réduire les recalculs, sans supprimer une occurrence de sous-titre ni affaiblir les contrôles de fin et d’annulation.
 - Backend GPU facultatif, avec distinction entre choix demandé, backend chargé et travail réellement déporté ; le CPU reste disponible.
@@ -170,7 +172,7 @@ VersionCode **12**, identité Traduction et certificat durable conservés. [Guid
 
 ## 0.5.4-local — traduction GGUF locale publiée
 
-VersionCode **11**, identité Traduction conservée, publiée le **28 octobre 2026**. [Guide GGUF](docs/TRADUCTION_GGUF_054.md) · [Notes et preuves](docs/releases/0.5.4-local.md). La [PR #20](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/20) a réussi **662 tests avant fusion** ; reconstruction et publication ont ensuite été vérifiées sans répéter les suites. Le CPU est le seul backend de cette version ; le refus des métadonnées du GGUF officiel Hy-MT2 est une limite identifiée après publication.
+VersionCode **11**, identité Traduction conservée, publiée le **28 octobre 2026**. [Guide GGUF](docs/historique/TRADUCTION_GGUF_054.md) · [Notes et preuves](docs/releases/0.5.4-local.md). La [PR #20](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/20) a réussi **662 tests avant fusion** ; reconstruction et publication ont ensuite été vérifiées sans répéter les suites. Le CPU est le seul backend de cette version ; le refus des métadonnées du GGUF officiel Hy-MT2 est une limite identifiée après publication.
 
 - Moteur GGUF local dans le parcours de traduction, sans serveur, compte, clé API, poids inclus ou téléchargement automatique. Import privé explicite, empreinte du contenu et paramètres liés aux résultats conservés.
 - Runtime CPU persistant pour la tâche, consignes adaptées à TranslateGemma et Hunyuan dense, contexte récent borné et refus d’une sortie tronquée. Les numéros et minutages des sous-titres restent gérés par le code.
@@ -182,7 +184,7 @@ VersionCode **11**, identité Traduction conservée, publiée le **28 octobre 20
 
 ## 0.5.3-diagnostic — préversion publiée
 
-Première étape de préparation des moteurs locaux, versionCode **10**, publiée le **28 octobre 2026**. [Notes et preuves](docs/releases/0.5.3-diagnostic.md) · [Guide du diagnostic](docs/DIAGNOSTIC_LOCAL_053.md). La [PR #19](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/19) a réussi **600 tests avant fusion** ; reconstruction et publication ont ensuite été vérifiées sans répéter les suites.
+Première étape de préparation des moteurs locaux, versionCode **10**, publiée le **28 octobre 2026**. [Notes et preuves](docs/releases/0.5.3-diagnostic.md) · [Guide du diagnostic](docs/historique/DIAGNOSTIC_LOCAL_053.md). La [PR #19](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/19) a réussi **600 tests avant fusion** ; reconstruction et publication ont ensuite été vérifiées sans répéter les suites.
 
 - Nouveau panneau **Diagnostic local : appareil, vidéo et modèle** : mesures RAM, mémoire du processus, stockage, thermique et codecs déclarés.
 - Essai vidéo synthétique ou locale choisie, au plus 8 images sur 10 secondes, sans OCR et sans promesse de compatibilité complète des anciens conteneurs.
@@ -193,7 +195,7 @@ Première étape de préparation des moteurs locaux, versionCode **10**, publié
 
 ## 0.5.2 — Google et traduction pendant la lecture
 
-Cette version ajoute les moteurs Google, le réglage du tampon progressif et la correction du panneau audio. Les preuves de validation sont rattachées aux sources exactes dans [GitHub Actions](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/workflows/android.yml). [Notes de version](docs/releases/0.5.2.md) · [Guide Google](docs/TRADUCTION_GOOGLE_052.md).
+Cette version ajoute les moteurs Google, le réglage du tampon progressif et la correction du panneau audio. Les preuves de validation sont rattachées aux sources exactes dans [GitHub Actions](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/workflows/android.yml). [Notes de version](docs/releases/0.5.2.md) · [Guide Google](docs/historique/TRADUCTION_GOOGLE_052.md).
 
 - Google en ligne sans clé : adaptateur Kotlin natif d’un accès web non officiel ; délai minimal configurable de 500 à 10 000 ms, défaut 1 000 ms ; trois nouvelles tentatives temporaires au maximum, attente cumulée de 120 s par requête, hors réseau, et respect de `Retry-After`, sans rotation d’IP ni point d’accès de contournement.
 - Économie d’appels par cache, reprise et réutilisation en mémoire de textes strictement identiques ; chaque occurrence conserve cependant son identité, son minutage et sa vocalisation. Progression Google conservée par occurrence validée.
@@ -215,11 +217,11 @@ Les tests précédents restent historiques ; aucun effectif, benchmark, empreint
 
 **Publiée le 27 octobre 2026.** La [PR #16](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/16) a réussi **524 tests avant fusion**. Le [build après fusion](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/runs/40560530124) a confirmé le même contenu applicatif, sans rejouer les suites. [Télécharger l’APK](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/download/v0.5.1/SousTitresVoix-0.5.1-correctifs.apk) · [Notes 0.5.1](docs/releases/0.5.1.md) · [Résultats et empreintes](TESTING.md).
 
-Ce journal présente les étapes principales vérifiables dans l’historique du dépôt. Les rapports détaillés restent accessibles dans l’[index documentaire](docs/README.md). Les numéros ci-dessous désignent les versions de l’application ; les correspondances avec les publications GitHub figurent dans l’[historique](docs/HISTORIQUE_BRANCHES.md).
+Ce journal présente les étapes principales vérifiables dans l’historique du dépôt. Les rapports détaillés restent accessibles dans l’[index documentaire](docs/README.md). Les numéros ci-dessous désignent les versions de l’application ; les correspondances avec les publications GitHub figurent dans l’[historique](docs/historique/HISTORIQUE_BRANCHES.md).
 
 ## 0.5.0 — Confort intégral, séances et traduction progressive
 
-**Publiée le 26 octobre 2026.** [Télécharger la version](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/tag/v0.5.0) · [Guide complet](docs/CONFORT_INTEGRAL_050.md) · [Notes de version](docs/releases/0.5.0.md) · [Résultats exécutés](TESTING.md). Le commit [`3740356`](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/commit/3740356420fb09eadabe23da207fa554515da101) a réussi le [run Android 40402709269](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/runs/40402709269) : **1 016 exécutions de 508 méthodes distinctes** et lint sans erreur. L’outillage totalise **62 tests Python réussis**, dont 39 dans ce run et 23 autres vérifiés localement.
+**Publiée le 26 octobre 2026.** [Télécharger la version](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/tag/v0.5.0) · [Guide complet](docs/historique/CONFORT_INTEGRAL_050.md) · [Notes de version](docs/releases/0.5.0.md) · [Résultats exécutés](TESTING.md). Le commit [`3740356`](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/commit/3740356420fb09eadabe23da207fa554515da101) a réussi le [run Android 40402709269](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/runs/40402709269) : **1 016 exécutions de 508 méthodes distinctes** et lint sans erreur. L’outillage totalise **62 tests Python réussis**, dont 39 dans ce run et 23 autres vérifiés localement.
 
 - Réglages répartis entre huit rubriques et recherche sans accents vers les commandes réelles ; champs numériques précis, pas et présélections partagent la validation.
 - Effet immédiat explicite : Fermer conserve les réglages ; Annuler modifications restaure ceux de l’ouverture sans prétendre annuler suppressions, exports ou appels déjà confirmés.
@@ -257,7 +259,7 @@ La 0.5.0 conserve les fonctions des étapes précédentes. Les preuves de la 0.4
 - Guide détaillé des comptes, moteurs et candidats locaux, installation et limites depuis Android. Aucun runtime de traduction local ni OCR intégré dans cette version.
 - Consolidation de la modularisation, des diagnostics, des commandes et interfaces image/audio des étapes 1 à 6 ; le DSP du film conserve son activation facultative et ses limites PCM16 mono/stéréo.
 - Correction du mécanisme de publication GitHub : négociation JSON pour le téléchargement d’un artefact Actions, téléchargement binaire pour les assets et CDN, et jeton limité à l’API GitHub. Vérification du commit source, de la paire d’APK testée, du contenu hors signatures, de l’identité, du certificat et des fichiers téléchargés avant publication.
-- Fusion des travaux précédents en conservant leur historique, archivage par tags des 14 branches de travail intégrées puis retrait de ces branches. Les six branches de sauvegarde restent disponibles ; les repères figurent dans l’[historique des branches](docs/HISTORIQUE_BRANCHES.md).
+- Fusion des travaux précédents en conservant leur historique, archivage par tags des 14 branches de travail intégrées puis retrait de ces branches. Les six branches de sauvegarde restent disponibles ; les repères figurent dans l’[historique des branches](docs/historique/HISTORIQUE_BRANCHES.md).
 
 Les sept étapes sont comprises dans le même APK :
 
@@ -273,7 +275,7 @@ Les sept étapes sont comprises dans le même APK :
 
 La validation de `main` a réussi dans le [run 40053284969](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/runs/40053284969) : **612 exécutions JVM/Android de 306 méthodes distinctes**, sans échec, erreur ni méthode ignorée. Les outils totalisent **39 tests Python** réussis ; lint signale **zéro erreur et 51 avertissements dans chaque variante**. Le [run 40054994161](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/runs/40054994161) atteste la publication réussie. L’APK mesure 5 066 480 octets ; son SHA-256 est `30d1126392a9fd995867f599b12436b1e2d9e8e1d41bc60d20dca76c9b88f298`.
 
-Les résultats, les erreurs intermédiaires et leurs corrections figurent dans [TESTING.md](TESTING.md). Les API personnelles ou payantes, les voix commerciales, la fidélité linguistique, TalkBack et les performances sur téléphone restent à essayer séparément. Aucun essai contrôlé n’établit une absence absolue de défauts. [Guide de traduction](docs/GUIDE_MOTEURS_TRADUCTION.md) · [Contrat d’intégration](docs/TRADUCTION_ETAPE_7.md).
+Les résultats, les erreurs intermédiaires et leurs corrections figurent dans [TESTING.md](TESTING.md). Les API personnelles ou payantes, les voix commerciales, la fidélité linguistique, TalkBack et les performances sur téléphone restent à essayer séparément. Aucun essai contrôlé n’établit une absence absolue de défauts. [Guide de traduction](docs/GUIDE_MOTEURS_TRADUCTION.md) · [Contrat d’intégration](docs/historique/TRADUCTION_ETAPE_7.md).
 
 ### Maintenance du dépôt après publication
 
@@ -300,7 +302,7 @@ Les sections suivantes détaillent leur développement antérieur à la publicat
 - Inclusion de tous les paramètres DSP canoniques dans l’empreinte des réglages du banc d’essai ; distinction des configurations et restauration de l’identité avec les mêmes préférences.
 - Tests de parsing, politique, réponse fréquentielle, canaux, limiteur, transitions, format et intégration, à exécuter avec les régressions de narration existantes. Les résultats et corrections doivent être attachés aux sources réellement testées dans la demande de fusion et `TESTING.md`.
 
-Le guide [Saisie et traitements audio avancés — étape 6](docs/AUDIO_EXPERT_ETAPE_6.md)
+Le guide [Saisie et traitements audio avancés — étape 6](docs/historique/AUDIO_EXPERT_ETAPE_6.md)
 décrit tous les paramètres, les règles d’application et les limites. Aucun
 algorithme de vocalisation n’est remplacé. Cette étape n’avait pas de publication
 APK séparée ; elle est maintenant intégrée à la 0.4.0. La dynamique contrôlée,
@@ -317,7 +319,7 @@ les profils/comparaisons et les formats multicanaux restent des propositions à 
 - Contrôles de validation, fondus non nuls, files vocales, répétitions légitimes, interruptions, paramètres et cycle de vie. Les résultats sont attachés aux sources réellement exécutées dans la demande de fusion et dans `TESTING.md`.
 - La revue a retiré le nouveau rafraîchissement général du chemin des commandes audio : dans l’activité, il pouvait aussi déclencher une préparation vocale. Les contrôles audio actualisent leur propre présentation. Un refus des curseurs généraux est affiché dans leur dialogue, sans passer par le message global qui pouvait quitter le plein écran.
 
-Le guide [Commandes du son du film — étape 5](docs/COMMANDES_AUDIO_ETAPE_5.md)
+Le guide [Commandes du son du film — étape 5](docs/historique/COMMANDES_AUDIO_ETAPE_5.md)
 décrit chaque paramètre et ses limites. Cette étape est maintenant intégrée à
 `main` et à la 0.4.0 ; la saisie audio précise proposée ensuite est apportée par
 l’étape 6, avec validation des pourcentages et des millisecondes.
@@ -334,7 +336,7 @@ l’étape 6, avec validation des pourcentages et des millisecondes.
 - Premier passage Android documenté avec deux échecs répétés : défilement avant le second clic de comparaison et synchronisation avec le retour à l’état prêt après envoi des effets. Les contrôles de voix, de transport, d’audio et d’état final restent exigés.
 
 Le périmètre, les explications et les contrôles figurent dans
-[Interface d’image — étape 4](docs/INTERFACE_IMAGE_ETAPE_4.md). Les résultats
+[Interface d’image — étape 4](docs/historique/INTERFACE_IMAGE_ETAPE_4.md). Les résultats
 restent rattachés au commit et à l’exécution réellement testés. Cette étape est
 maintenant intégrée à `main` et à la 0.4.0. Les commandes audio ont ensuite été
 réalisées aux étapes 5 et 6 ; l’évaluation d’autres moteurs de lecture reste distincte.
@@ -349,7 +351,7 @@ réalisées aux étapes 5 et 6 ; l’évaluation d’autres moteurs de lecture r
 - Attribution des événements de format au média courant avant de mettre à jour la protection d’image ; maintien du rejet des callbacks anciens ou non attribuables.
 - Quatre nouveaux tests du noyau, cinq tests JVM de l’application et un scénario Android à exécuter avec toutes les régressions précédentes : effectifs exigés 44, 46 et 70.
 
-Les critères et limites figurent dans [Commandes d’image — étape 3](docs/COMMANDES_IMAGE_ETAPE_3.md).
+Les critères et limites figurent dans [Commandes d’image — étape 3](docs/historique/COMMANDES_IMAGE_ETAPE_3.md).
 Les résultats restent rattachés au commit testé et à sa demande de fusion.
 Cette étape n’avait pas de publication APK séparée ; elle est maintenant intégrée
 à `main` et à la 0.4.0. L’interface d’image a ensuite été réalisée à l’étape 4.
@@ -364,7 +366,7 @@ Cette étape n’avait pas de publication APK séparée ; elle est maintenant in
 - Quatre nouveaux tests du noyau, trois tests JVM de l’application et un scénario Android de consultation/copie ; maintien des tests antérieurs et des algorithmes de vocalisation.
 
 Cette étape est maintenant intégrée à `main` et à la 0.4.0, sans APK séparé.
-Les contrôles et les limites sont décrits dans [Capacités et observations — étape 2](docs/CAPACITES_ETAPE_2.md).
+Les contrôles et les limites sont décrits dans [Capacités et observations — étape 2](docs/historique/CAPACITES_ETAPE_2.md).
 
 ### Étape 1 — Modularisation
 
@@ -376,7 +378,7 @@ Les contrôles et les limites sont décrits dans [Capacités et observations —
 - Contrôles de composition et de conservation des transitions, avec maintien des régressions SSA et des tests Android existants.
 
 Cette étape est maintenant intégrée à `main` et à la 0.4.0, sans APK séparé.
-Voir le [périmètre et les critères de contrôle](docs/MODULARISATION_ETAPE_1.md).
+Voir le [périmètre et les critères de contrôle](docs/historique/MODULARISATION_ETAPE_1.md).
 
 ## Organisation du dépôt — 22 octobre 2026
 
@@ -411,11 +413,11 @@ Sources de référence : [`b0f32d3`](https://github.com/Lillite/Vocalisation-des
 - Diagnostic du cadrage, mesures de lecture et scénarios instrumentés supplémentaires.
 - Catalogue documentaire des moteurs vocaux et distinction des fonctions disponibles et non intégrées.
 
-Voir le [compte rendu 0.3.1](docs/REVISION_031.md) et la [couverture détaillée des demandes](docs/COUVERTURE_DEMANDES_031.md).
+Voir le [compte rendu 0.3.1](docs/historique/REVISION_031.md) et la [couverture détaillée des demandes](docs/historique/COUVERTURE_DEMANDES_031.md).
 
 ## 0.3 — Adaptation et diagnostics
 
-Sources de référence : [`0f9b275`](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/commit/0f9b2759cff849ffb76c829510788c12965dde32). Voir le [compte rendu 0.3](docs/REVISION_03.md).
+Sources de référence : [`0f9b275`](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/commit/0f9b2759cff849ffb76c829510788c12965dde32). Voir le [compte rendu 0.3](docs/historique/REVISION_03.md).
 
 - Adaptation de la vitesse même sans cache vocal.
 - Indexation explicite et préparation de la vidéo, annulables.

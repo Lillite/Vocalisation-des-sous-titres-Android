@@ -1,6 +1,6 @@
 # Contribuer à Sous-titres en voix
 
-[Accueil](README.md) · [Documentation](docs/README.md) · [Architecture](docs/ARCHITECTURE.md) · [Validation](TESTING.md) · [Consignes](AGENTS.md)
+[Accueil](README.md) · [Espace développeurs](docs/developpeurs/README.md) · [Documentation](docs/README.md) · [Architecture](docs/ARCHITECTURE.md) · [Validation](TESTING.md) · [Consignes](AGENTS.md)
 
 `main` est la référence du projet. Un travail terminé et vérifié doit y être fusionné avant d’être annoncé comme livré. La 1.1.2 conserve l’identité `fr.soustitresvoix.player.translation`, le code 26 et le certificat durable de la série Traduction. Une release stable ne transforme pas les backends expérimentaux en matériel universellement qualifié.
 
@@ -26,11 +26,11 @@ Ne pas lire ni téléverser de vidéos personnelles pour déboguer. Employer d�
 
 ## Préserver l’historique et la documentation
 
-Les pages courantes sont le README, l’index, le guide utilisateur, les sources médias, les modèles, l’architecture, la validation et cette contribution. Les documents datés/de version conservent leurs constats d’origine. Les anciennes vues de README, architecture et validation ont été préservées dans `docs/archives` lors de la réorganisation 1.0.0. Ne pas transformer une ancienne attente de test en réussite actuelle.
+Les pages courantes destinées au public sont le README, la [présentation](docs/presentation.md), le [guide d’utilisation](docs/guide-utilisateur.md), les [questions fréquentes](docs/faq.md), les sources médias, les modèles et les guides de traduction ; elles s’adressent à des personnes aveugles ou malvoyantes et à leurs associations : phrases courtes, vouvoiement, libellés exacts de l’application en gras, titres hiérarchisés, liens explicites et aucune affirmation d’accessibilité non vérifiée sur un vrai téléphone. Les pages de développement sont l’architecture, la validation et cette contribution. Les documents datés de conception sont rangés sans modification de fond dans [`docs/historique`](docs/historique/README.md) ; les notes de version emploient des liens complets pour rester lisibles dans les releases GitHub.
 
 Conserver les commits et PR explicites ; ne pas réintroduire une ancienne implémentation en consolidant des branches. Ne pas déplacer un tag correct publié. Pour corriger un ancien nom, établir d’abord la correspondance avec sa source et ses APK, conserver les preuves puis créer le tag canonique approprié.
 
-Le manifeste [`.github/release-history.json`](.github/release-history.json) décrit l’historique et `next_release`. Pour 1.1.2, le tag déclaré est `v1.1.2`, `prerelease=false`, `latest=true`. Ne pas inventer d’identifiant GitHub, de run ni de SHA-256 inconnu. La synchronisation conserve la recommandation publiée existante avant la publication, puis vérifie la source sur `main` et les assets avant de l’actualiser.
+Le manifeste [`.github/release-history.json`](.github/release-history.json) décrit l’historique et `next_release`. La 1.1.2 publiée y figure avec ses identifiants vérifiés et `next_release` vaut `null` jusqu’à la préparation de la version suivante, qui déclare alors son tag, `prerelease` et `latest`. Ne pas inventer d’identifiant GitHub, de run ni de SHA-256 inconnu. La synchronisation conserve la recommandation publiée existante avant la publication, puis vérifie la source sur `main` et les assets avant de l’actualiser.
 
 ## Publier un APK vérifié
 
@@ -57,4 +57,4 @@ Compléter les [notes 1.1.2](docs/releases/1.1.2.md#validation-et-publication) a
 
 Fournir version/code, Android, appareil, moteur/voix, modèle/SHA si GGUF, mode demandé, réglages, format/protocole, étapes et résultat attendu/observé. Joindre si possible un petit exemple synthétique et un rapport expurgé. Un arrêt Android de motif 6/ANR ne prouve pas un OOM ni la responsabilité d’un pilote ; conserver la cause indéterminée si les données ne permettent pas de conclure.
 
-Le dépôt ne définit pas de licence générale de redistribution du code propre au projet. La réalisation par IA et les licences tierces ne remplacent pas une telle licence.
+Le travail propre au projet est publié sous [licence MIT](LICENSE). En proposant une contribution, vous acceptez qu’elle soit publiée sous cette licence. Les composants tiers ajoutés conservent leur licence et doivent figurer dans [ATTRIBUTIONS.md](ATTRIBUTIONS.md).

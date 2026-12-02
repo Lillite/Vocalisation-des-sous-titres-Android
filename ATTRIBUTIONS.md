@@ -40,7 +40,7 @@ Les versions et SHA-256 des archives de compilation sont fixés dans CMake. Depu
 
 Depuis la 0.5.12, le backend Vulkan facultatif ARM64 utilise des en-têtes épinglés : archive Vulkan-Headers SHA-256 `8876aad926b2e72bdefddc34885472d5332e2d20aa3ed57313466f0bc982cf3f` et archive SPIRV-Headers SHA-256 `cab0a654c4917e16367483296b44cdb1d614e3120c721beafcd37e3a8580486c`. Les shaders sont compilés lors de la construction avec le `glslc` hôte fourni par le NDK `27.2.12479018`. Le compilateur et les en-têtes ne sont pas téléchargés ni exécutés par l’application sur le téléphone. Le chargeur Vulkan système est chargé dynamiquement seulement après une demande explicite ; ni ce chargeur ni un pilote GPU ne sont distribués dans l’APK.
 
-Cette section concerne le calcul GGUF natif. Android, Kotlin et les autres dépendances gardent également leurs auteurs et conditions propres. Aucun modèle de production n’est distribué : le choix et l’import d’un GGUF ne remplacent pas ses conditions d’utilisation. Les licences tierces n’accordent pas de licence générale au code propre de ce dépôt.
+Cette section concerne le calcul GGUF natif. Android, Kotlin et les autres dépendances gardent également leurs auteurs et conditions propres. Aucun modèle de production n’est distribué : le choix et l’import d’un GGUF ne remplacent pas ses conditions d’utilisation. Le code propre de ce dépôt est publié sous [licence MIT](LICENSE) ; cette licence ne modifie pas celles des composants tiers.
 
 ## Hexagon/HTP — intégration conservée depuis la 0.5.14
 

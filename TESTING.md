@@ -1,6 +1,6 @@
 # Validation et preuves
 
-[Accueil](README.md) · [Documentation](docs/README.md) · [Contribution](CONTRIBUTING.md) · [Notes 1.1.2](docs/releases/1.1.2.md) · [Historique détaillé antérieur](docs/archives/verification-avant-1.0.0.md)
+[Accueil](README.md) · [Documentation](docs/README.md) · [Contribution](CONTRIBUTING.md) · [Notes 1.1.2](docs/releases/1.1.2.md) · [Historique détaillé antérieur](docs/historique/archives/verification-avant-1.0.0.md)
 
 ## État de la 1.1.2
 
@@ -109,10 +109,10 @@ Après publication, télécharger les fichiers publics et vérifier de nouveau t
 
 ## Instantanés techniques de l’émulateur
 
-Les relevés techniques de l’émulateur décrivent le contexte des essais synthétiques : processus, mémoire, trames, version installée et état thermique lorsque ces services sont disponibles. Un relevé manquant ou un processus arrêté doit rester signalé, sans inventer une valeur. Ces instantanés ne mesurent ni l’autonomie du téléphone, ni la voix entendue, ni une exécution GPU/NPU physique. La [description historique du recueil](docs/archives/verification-avant-1.0.0.md#instantanés-techniques-de-lémulateur) conserve les modalités de la campagne correspondante.
+Les relevés techniques de l’émulateur décrivent le contexte des essais synthétiques : processus, mémoire, trames, version installée et état thermique lorsque ces services sont disponibles. Un relevé manquant ou un processus arrêté doit rester signalé, sans inventer une valeur. Ces instantanés ne mesurent ni l’autonomie du téléphone, ni la voix entendue, ni une exécution GPU/NPU physique. La [description historique du recueil](docs/historique/archives/verification-avant-1.0.0.md#instantanés-techniques-de-lémulateur) conserve les modalités de la campagne correspondante.
 
 ## Preuves historiques
 
 La 0.5.15-loading a été publiée au commit `bc678e26aef233b6ee5f0e366bd717b0ba0027ed`, après la [PR #31](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/pull/31) et le [run 42406642590](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/runs/42406642590) : **941 méthodes**, dont 196 noyau, 629 JVM application et 116 Android API 37. Ces résultats ne valident pas le changement 1.0.0.
 
-Les résultats antérieurs et leurs échecs intermédiaires sont conservés dans l’[historique détaillé de validation](docs/archives/verification-avant-1.0.0.md), les [notes de chaque version](docs/README.md#versions-et-archives) et les fichiers de `docs/verification`. Les mentions de candidate ou de stable de ces archives décrivent leur époque.
+Les résultats antérieurs et leurs échecs intermédiaires sont conservés dans l’[historique détaillé de validation](docs/historique/archives/verification-avant-1.0.0.md), les [notes de chaque version](docs/README.md#versions-et-archives) et les fichiers de `docs/verification`. Les mentions de candidate ou de stable de ces archives décrivent leur époque.

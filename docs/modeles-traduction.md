@@ -29,7 +29,7 @@ Passer un niveau ne valide pas les suivants. **Aucun nouveau modèle n’est rec
 1. Ouvrir **Traduction → Traduire un fichier SRT hors ligne**.
 2. Importer explicitement le GGUF souhaité et attendre la vérification de sa copie privée.
 3. Sélectionner profil, mode de calcul, langues, threads et réglages de mémoire. Un changement d’option ne lance pas de traduction.
-4. Charger l’**exemple SRT anglais intégré** : huit occurrences synthétiques. Le **SRT de contrôle de fidélité — phrases inédites** en contient dix-huit ; ses [critères de relecture](CORPUS_FIDELITE_0510.md) sont séparés du texte transmis au modèle.
+4. Charger l’**exemple SRT anglais intégré** : huit occurrences synthétiques. Le **SRT de contrôle de fidélité — phrases inédites** en contient dix-huit ; ses [critères de relecture](historique/CORPUS_FIDELITE_0510.md) sont séparés du texte transmis au modèle.
 5. Examiner l’estimation, confirmer le calcul, puis suivre les étapes et les occurrences validées. Annuler reste possible.
 6. Relire les résultats puis exporter vers un nouveau fichier. Un résultat syntaxiquement valide n’est pas une certification linguistique.
 
@@ -41,7 +41,7 @@ Le choix **Automatique** conserve la priorité des familles spécialisées recon
 
 Le profil **Gabarit intégré au GGUF — formats reconnus** utilise `llama_chat_apply_template` pour les modèles instruct nativement compatibles. Il reconnaît un format pris en charge par le runtime, rend un message utilisateur et amorce la réponse assistant. Il n’exécute pas une logique Jinja arbitraire. Un gabarit absent, inconnu ou en erreur provoque un refus perceptible, sans repli silencieux en texte brut. Les modèles Qwen3.5 utilisent leur profil sans raisonnement ; sa présence ne garantit pas la qualité du fichier importé.
 
-La [référence historique des profils](COMPATIBILITE_GGUF_0511.md) décrit leur introduction ; les règles et limites courantes ci-dessous prévalent pour la 1.0.0.
+La [référence historique des profils](historique/COMPATIBILITE_GGUF_0511.md) décrit leur introduction ; les règles et limites courantes ci-dessous prévalent pour la 1.0.0.
 
 ## Choisir le contexte
 

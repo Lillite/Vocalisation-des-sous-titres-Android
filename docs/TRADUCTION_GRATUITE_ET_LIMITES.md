@@ -1,6 +1,6 @@
 # Traduction gratuite et limites des services
 
-[Accueil](../README.md) · [Documentation](README.md) · [Configuration des moteurs](GUIDE_MOTEURS_TRADUCTION.md) · [Guide Google](TRADUCTION_GOOGLE_052.md) · [Notes 0.5.2](releases/0.5.2.md)
+[Accueil](../README.md) · [Documentation](README.md) · [Configuration des moteurs](GUIDE_MOTEURS_TRADUCTION.md) · [Guide Google](historique/TRADUCTION_GOOGLE_052.md) · [Notes 0.5.2](releases/0.5.2.md)
 
 Offres vérifiées le **27 octobre 2026** ; documentation des sources **0.5.2** actualisée le **28 octobre**. Contrôler les conditions affichées dans son compte. L’état de validation et de publication figure dans les [notes 0.5.2](releases/0.5.2.md) ; une offre externe et l’intégration d’un adaptateur ne prouvent pas sa disponibilité permanente.
 
@@ -74,7 +74,7 @@ Les données conservées dépendent du stockage privé disponible et ne constitu
 
 ## Google en ligne : accès non officiel intégré
 
-Le choix Google en ligne utilise un adaptateur Kotlin natif. Il ne demande pas de clé Cloud et n’utilise ni Python embarqué, ni extraction de page HTML, ni serveur Lingva imposé. Le [guide Google](TRADUCTION_GOOGLE_052.md) présente les projets examinés et les compromis retenus.
+Le choix Google en ligne utilise un adaptateur Kotlin natif. Il ne demande pas de clé Cloud et n’utilise ni Python embarqué, ni extraction de page HTML, ni serveur Lingva imposé. Le [guide Google](historique/TRADUCTION_GOOGLE_052.md) présente les projets examinés et les compromis retenus.
 
 Les appels sont espacés de **1 000 ms par défaut**, avec un réglage de **500 à 10 000 ms**. Le travail sérialise les appels ; certaines réponses temporaires, dont 429 et les erreurs serveur prises en charge, autorisent au plus **trois nouvelles tentatives**, dans un budget d’attente cumulé de **120 secondes par requête**, hors réseau. `Retry-After` est respecté ; un délai trop long entraîne une suspension sans requête anticipée. Les refus ne déclenchent aucune rotation d’IP ou multiplication de points d’accès.
 

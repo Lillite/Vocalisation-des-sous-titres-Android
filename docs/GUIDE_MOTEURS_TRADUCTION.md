@@ -1,15 +1,12 @@
 # Choisir et configurer les moteurs de traduction
 
+[Accueil](../README.md) · [Documentation](README.md) · [Services gratuits et limites](TRADUCTION_GRATUITE_ET_LIMITES.md) · [Tests sur téléphone](historique/TESTS_TELEPHONE.md)
 
-La candidate **0.5.14-hexagon** ajoute les [protections mémoire et améliorations des accélérateurs](OPTIMISATIONS_0514.md), ainsi qu’un [mode Qualcomm Hexagon/HTP expérimental](NPU_HEXAGON_0514.md). Il s’agit d’un choix explicite du moteur GGUF, sans acquisition de poids ni précision réduite automatiquement. Sa disponibilité matérielle et la fidélité du modèle réel restent à vérifier ; les résultats des moteurs et modèles décrits plus bas ne valident pas ce nouveau backend.
-
-[Accueil](../README.md) · [Documentation](README.md) · [Services gratuits et limites](TRADUCTION_GRATUITE_ET_LIMITES.md) · [Tests sur téléphone](TESTS_TELEPHONE.md)
-
-Guide de configuration des fournisseurs, conservé pour les sources **1.0.0**. Commencer par le [guide utilisateur](guide-utilisateur.md) pour la navigation actuelle et le [guide des modèles](modeles-traduction.md) pour les profils, contexte, caches et limites GGUF. Les descriptions d’offres, tarifs et comptes ci-dessous ont été vérifiées aux dates indiquées dans chaque passage (principalement octobre 2026) : elles ne sont pas une garantie de conditions actuelles. Les conditions, langues et droits applicables restent ceux affichés par le fournisseur. Les anciennes notes de version gardent leurs preuves propres.
+Ce guide explique comment configurer chaque service de traduction. Il a été rédigé pour les versions 0.5 à 1.0 ; les écrans de l’application ont peu changé depuis. Les nouveautés de la version 0.5.14 pour le calcul local sont décrites dans les [optimisations](historique/OPTIMISATIONS_0514.md) et le [mode Hexagon/HTP expérimental](historique/NPU_HEXAGON_0514.md). Commencer par le [guide utilisateur](guide-utilisateur.md) pour la navigation actuelle et le [guide des modèles](modeles-traduction.md) pour les profils, contexte, caches et limites GGUF. Les descriptions d’offres, tarifs et comptes ci-dessous ont été vérifiées aux dates indiquées dans chaque passage (principalement octobre 2026) : elles ne sont pas une garantie de conditions actuelles. Les conditions, langues et droits applicables restent ceux affichés par le fournisseur. Les anciennes notes de version gardent leurs preuves propres.
 
 ## Fonctions disponibles
 
-La **traduction complète avant lecture** reste disponible. Le mode **progressif** permet de commencer avec un préfixe validé et une avance de **30 secondes par défaut**, réglable de **10 à 120 secondes**. La vidéo attend avant une occurrence indisponible. Une reprise automatique exige une attente créée par la traduction et une intention Lire toujours valide ; Pause utilisateur, déplacement, erreur ou changement de contexte empêchent une reprise tardive. Les textes manquants ne sont pas remplacés silencieusement par l’original. Le [guide Google et lecture progressive](TRADUCTION_GOOGLE_052.md) décrit ce comportement.
+La **traduction complète avant lecture** reste disponible. Le mode **progressif** permet de commencer avec un préfixe validé et une avance de **30 secondes par défaut**, réglable de **10 à 120 secondes**. La vidéo attend avant une occurrence indisponible. Une reprise automatique exige une attente créée par la traduction et une intention Lire toujours valide ; Pause utilisateur, déplacement, erreur ou changement de contexte empêchent une reprise tardive. Les textes manquants ne sont pas remplacés silencieusement par l’original. Le [guide Google et lecture progressive](historique/TRADUCTION_GOOGLE_052.md) décrit ce comportement.
 
 La narration utilise les occurrences françaises validées. L’affichage propose indépendamment **original, français, bilingue ou masqué**. Le profil Lecture intégrale préserve toutes les occurrences textuelles extraites de la piste choisie ; les filtres d’exclusion exigent sa désactivation explicite. Moteur vocal et traducteur sont distincts : la voix prononce le résultat fourni par le traducteur.
 
@@ -23,13 +20,13 @@ La narration utilise les occurrences françaises validées. L’affichage propos
 | DeepL — point d'accès API payant | Serveurs DeepL, endpoint `api.deepl.com` | Clé API autorisée pour ce point d'accès | Aucune |
 | LibreTranslate — serveur personnel HTTPS | Serveur choisi par l'utilisateur | Adresse HTTPS, clé si l'instance l'exige | Aucune dans cette application |
 
-**ML Kit et le GGUF compatible choisi permettent un calcul sur le téléphone. Les profils GGUF spécialisés TranslateGemma et Hy-MT restent disponibles ; la 0.5.11 a ajouté Index-Translate et le format intégré des modèles instruct compatibles.** Le [guide 0.5.10](TRADUCTION_QUALITE_0510.md) décrit contexte, reprise et caches ; le [guide des modèles 0.5.11](COMPATIBILITE_GGUF_0511.md) distingue architecture, profil, format, mémoire et qualité. Le profil intégré reconnaît un format natif connu : il n’exécute pas toute logique Jinja personnalisée. Un format ou une architecture inconnus peuvent rester incompatibles. L’application ne parcourt pas Hugging Face et n’importe pas de paquet Argos. Les autres moteurs présentés plus loin restent des candidats ; Google Cloud Translation et Apps Script restent distincts des choix intégrés.
+**ML Kit et le GGUF compatible choisi permettent un calcul sur le téléphone. Les profils GGUF spécialisés TranslateGemma et Hy-MT restent disponibles ; la 0.5.11 a ajouté Index-Translate et le format intégré des modèles instruct compatibles.** Le [guide 0.5.10](historique/TRADUCTION_QUALITE_0510.md) décrit contexte, reprise et caches ; le [guide des modèles 0.5.11](historique/COMPATIBILITE_GGUF_0511.md) distingue architecture, profil, format, mémoire et qualité. Le profil intégré reconnaît un format natif connu : il n’exécute pas toute logique Jinja personnalisée. Un format ou une architecture inconnus peuvent rester incompatibles. L’application ne parcourt pas Hugging Face et n’importe pas de paquet Argos. Les autres moteurs présentés plus loin restent des candidats ; Google Cloud Translation et Apps Script restent distincts des choix intégrés.
 
 L’application distingue les catégories suivantes :
 
 - **Cache de pistes** : réutilisation des traductions complètes validées, dans une limite de 32 Mio par parcours — vidéo ou SRT indépendant ; une entrée peut être évincée.
 - **Cache de requêtes GGUF exactes — 0.5.10** : 8 Mio supplémentaires par parcours, réservés au travail local explicitement compatible. Modèle, configuration, langues, texte et historique doivent correspondre ; chaque occurrence garde ses propres identifiants et minutages. Une réutilisation n’est pas présentée comme un nouveau calcul GPU.
-- **Journal de reprise** : distinct des caches évictables, borné à 32 Mio par plan. Effacer le cache d’un parcours retire aussi ses requêtes exactes, sans retirer les résultats conservés durablement. Voir les [différences et limites 0.5.10](TRADUCTION_QUALITE_0510.md).
+- **Journal de reprise** : distinct des caches évictables, borné à 32 Mio par plan. Effacer le cache d’un parcours retire aussi ses requêtes exactes, sans retirer les résultats conservés durablement. Voir les [différences et limites 0.5.10](historique/TRADUCTION_QUALITE_0510.md).
 - **Progression** : lots déjà validés conservés pour reprendre avec la même piste et les mêmes paramètres. Un lot au résultat incertain demande une confirmation avant un éventuel renvoi.
 - **Conservation et export** : conservation durable explicite d’une traduction complète, ou export SRT/VTT à l’emplacement choisi. L’export peut ensuite être réimporté comme piste française.
 
@@ -97,7 +94,7 @@ Ces deux choix disposent de parcours distincts, avec une attribution Google et u
 - **Local** : bibliothèque **ML Kit 17.0.3**, contrôle de la paire de langues et téléchargement des modèles nécessaires. Le Wi-Fi est requis par défaut ; une option explicite permet le réseau mobile. Une fois les modèles prêts, les textes sont traduits sur l’appareil. La qualité peut différer de Google en ligne et les langues disponibles ne sont pas identiques.
 - **Réutilisation** : le cache/progrès compatible évite les demandes déjà validées. La réutilisation en mémoire d’une traduction de texte strictement identique n’enlève aucune occurrence de la piste et aucune vocalisation.
 
-Le [guide Google 0.5.2](TRADUCTION_GOOGLE_052.md) détaille les paramètres, la lecture pendant la traduction, les téléchargements, les limites de preuve et les projets examinés. Une préparation ou une restauration de séance démarre en pause ; la reprise progressive est réservée à l’attente causée par la traduction avec une intention de lecture encore valide.
+Le [guide Google 0.5.2](historique/TRADUCTION_GOOGLE_052.md) détaille les paramètres, la lecture pendant la traduction, les téléchargements, les limites de preuve et les projets examinés. Une préparation ou une restauration de séance démarre en pause ; la reprise progressive est réservée à l’attente causée par la traduction avec une intention de lecture encore valide.
 
 ## Microsoft Azure Translator : configuration complète
 
@@ -358,7 +355,7 @@ Sources : [téléchargement de modèles](https://huggingface.co/docs/hub/models-
 Cette sélection couvre plusieurs architectures utiles à comparer ; elle n'est
 pas un inventaire de tous les modèles existants. **Aucun résultat de débit,
 d'autonomie, de qualité ou d'accélération NPU sur OnePlus 15 n'est établi par ce
-guide.** Cette sélection historique n’établit aucun classement définitif. ML Kit est intégré depuis la 0.5.2 ; la préversion publiée 0.5.4 ajoute un runtime GGUF et des consignes de traduction. La 0.5.5 publiée apporte les optimisations et la reconnaissance corrigée de Hy-MT2 ; la 0.5.11 a ajouté [Index-Translate et les formats de conversation intégrés reconnus](COMPATIBILITE_GGUF_0511.md). L’intégration ne prouve ni la compatibilité de tous les fichiers, ni la qualité linguistique ou les performances du téléphone.
+guide.** Cette sélection historique n’établit aucun classement définitif. ML Kit est intégré depuis la 0.5.2 ; la préversion publiée 0.5.4 ajoute un runtime GGUF et des consignes de traduction. La 0.5.5 publiée apporte les optimisations et la reconnaissance corrigée de Hy-MT2 ; la 0.5.11 a ajouté [Index-Translate et les formats de conversation intégrés reconnus](historique/COMPATIBILITE_GGUF_0511.md). L’intégration ne prouve ni la compatibilité de tous les fichiers, ni la qualité linguistique ou les performances du téléphone.
 
 | Candidat et source primaire | Caractéristiques documentées | Licence / distribution | Intérêt et condition pour Android |
 | --- | --- | --- | --- |
@@ -422,7 +419,7 @@ ne sont pas des menus de ce lecteur Android.
 
 ## Import GGUF et conditions pour d’autres familles
 
-ML Kit possède son téléchargement intégré. Le [parcours GGUF publié en 0.5.4](TRADUCTION_GGUF_054.md) permet un choix de fichier local, avec copie privée, empreinte, progression et contrôle du moteur. Il ne fournit pas de catalogue de poids ou de téléchargement intégré. Pour une autre famille, les exigences suivantes restent à établir :
+ML Kit possède son téléchargement intégré. Le [parcours GGUF publié en 0.5.4](historique/TRADUCTION_GGUF_054.md) permet un choix de fichier local, avec copie privée, empreinte, progression et contrôle du moteur. Il ne fournit pas de catalogue de poids ou de téléchargement intégré. Pour une autre famille, les exigences suivantes restent à établir :
 
 1. Un moteur Android ARM64 embarqué et versionné, compatible avec l'architecture
    exacte du modèle. Le CPU, le GPU et le NPU doivent être des capacités mesurées
