@@ -5,6 +5,8 @@
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
 | `Received status code 429 from server: Too Many Requests` (repo.maven.apache.org) | Maven Central limite les téléchargements | Les dépôts du projet passent d’abord par le miroir Google de Maven Central. Si l’erreur persiste, vérifiez que vous n’avez pas un `init.gradle` qui impose Maven Central, puis relancez plus tard. |
+| `verifyFfmpegLibraries` échoue ou CMake signale `SUBTITLE_FFMPEG_ROOT is not set` | Décodeurs FFmpeg absents ou différents de leur manifeste | Préparez-les avec `tools/prepare-ffmpeg.py` et définissez `SUBTITLE_FFMPEG_ROOT` ; voir [Prise en main](demarrage.md#décodeurs-ffmpeg). Pour les seuls tests JVM, excluez `-x verifyFfmpegLibraries`. |
+| Une vidéo affiche « Lecture impossible (ERROR_CODE_DECODING_…) » | Ni le téléphone ni FFmpeg ne décodent la piste (AV1 sans décodeur matériel, conteneur WMV/ASF, fichier abîmé), ou FFmpeg lui-même a échoué | Le nom du décodeur et l’erreur figurent dans **Diagnostic**. La bascule n’a lieu qu’une fois par type de piste : une erreur après `ffmpeg-video-…` ou `ffmpeg…` vient de FFmpeg. |
 | `verifyHexagonAssets` échoue | Assets Hexagon absents | Préparez-les avec `tools/prepare-hexagon.py` et définissez `SUBTITLE_HEXAGON_ASSETS_ROOT`, ou excluez la tâche pour un développement local (`-x verifyHexagonAssets`) ; voir [Prise en main](demarrage.md#assets-hexagon). |
 | `generateDemo` échoue | FFmpeg absent ou sans libx264 | Installez FFmpeg sur l’ordinateur (pas sur le téléphone). |
 | `No matching toolchains found for requested specification: {languageVersion=17}` | JDK 17 ou 21 introuvable | Installez les deux JDK et définissez `JAVA_HOME_17_X64` et `JAVA_HOME_21_X64`. |

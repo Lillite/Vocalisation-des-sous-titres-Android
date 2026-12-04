@@ -7,8 +7,8 @@
 | Suite | Commande | Effectif 1.1.2 | Ce qu’elle prouve |
 | --- | --- | --- | --- |
 | Noyau | `gradle :core:test` | 221 méthodes | Logique pure : machine, journal, chronologie, réparation, traduction, DSP |
-| Application JVM | `gradle :app:testDebugUnitTest` (CI : `-PverifyRelease=true :app:testReleaseUnitTest`) | 718 méthodes | Vrais analyseurs Media3, session complète avec lecteur Media3 réel et voix contrôlée, interface Robolectric |
-| Instrumentation | `gradle :app:connectedDebugAndroidTest` (CI : APK release de test sur émulateur Android 17) | 122 méthodes | Vrai Android, vrai moteur vocal de test, JNI, Keystore, interface réelle |
+| Application JVM | `gradle :app:testDebugUnitTest` (CI : `-PverifyRelease=true :app:testReleaseUnitTest`) | 720 méthodes | Vrais analyseurs Media3, session complète avec lecteur Media3 réel et voix contrôlée, interface Robolectric |
+| Instrumentation | `gradle :app:connectedDebugAndroidTest` (CI : APK release de test sur émulateur Android 17) | 125 méthodes | Vrai Android, vrai moteur vocal de test, JNI, Keystore, interface réelle |
 
 Un test réussi en JVM n’est pas une preuve sur appareil ; un émulateur n’est pas un téléphone réel avec TalkBack. Voir les niveaux de preuve dans [TESTING.md](../../TESTING.md).
 
@@ -17,7 +17,7 @@ Un test réussi en JVM n’est pas une preuve sur appareil ; un émulateur n’e
 La CI refuse un nombre de tests exécutés différent de l’inventaire des sources. Quand vous ajoutez ou supprimez une méthode `@Test`, mettez à jour :
 
 1. `.github/workflows/android.yml` : `--expected-count` de `verify-test-results.py` pour le noyau (étape « Tests du noyau ») et pour l’application (étape « Tests JVM application »).
-   Pour les tests instrumentés, l’effectif attendu est dans `tools/run-device-tests.sh` (`--expected-count 122`).
+   Pour les tests instrumentés, l’effectif attendu est dans `tools/run-device-tests.sh` (`--expected-count 125`).
 2. `TESTING.md`, section « Tests Android avant chaque fusion » : effectifs et total.
 3. Les notes de la version en préparation (`docs/releases/X.Y.Z.md`, section « Validation et publication »).
 
@@ -82,7 +82,7 @@ Attention : le démultiplexeur SRT de FFmpeg fusionne deux événements identiqu
 ## Déroulé de la campagne `android.yml`
 
 1. Préparation du SDK (outils en ligne de commande 22.0, plateforme 36, NDK, CMake), vérification qu’une image Android 17 stable existe, archive des sources vérifiées.
-2. Assets Hexagon (cache `actions/cache`, sinon compilation avec le SDK épinglé), compatibilité Vulkan.
+2. Assets Hexagon (cache `actions/cache`, sinon compilation avec le SDK épinglé), décodeurs FFmpeg LGPL (cache dont la clé inclut l’empreinte de `tools/prepare-ffmpeg.py`, sinon compilation depuis l’archive vérifiée), compatibilité Vulkan.
 3. Contrôles structurels et tests des outils Python ; sonde Google synthétique unique.
 4. `:core:test :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest`, puis vérification des XML JUnit frais contre l’inventaire.
 5. Essais natifs : appels OpenCL/Vulkan/Hexagon simulés, vraies inférences sur modèles miniatures.

@@ -192,6 +192,15 @@ class MainActivity : ComponentActivity() {
                     alive = { !closed && session.media?.uri == saved.uri })
             }
         }
+        session.onSoftwareVideoDecoder = {
+            // Media3's effects pipeline may still hold the Surface it drew into for
+            // the phone's decoder: detaching and re-attaching the view releases it
+            // so the FFmpeg renderer can draw.
+            if (!closed && ::playerView.isInitialized && playerView.player === session.player) {
+                playerView.player = null
+                playerView.player = session.player
+            }
+        }
         session.onSessionRestored = {
             if (resumeOfferUri != null && resumeOfferUri == session.media?.uri) {
                 resumeOfferUri = null; pendingResumeOffer = true
@@ -325,7 +334,7 @@ class MainActivity : ComponentActivity() {
         main.removeCallbacksAndMessages(null); io.shutdownNow()
         if (::playerView.isInitialized) playerView.player = null
         if (::session.isInitialized) {
-            session.captionSink = null; session.onMediaAccessFailure = null; session.onSessionRestored = null
+            session.captionSink = null; session.onMediaAccessFailure = null; session.onSessionRestored = null; session.onSoftwareVideoDecoder = null
         }
         if (::session.isInitialized) session.close()
         super.onDestroy()

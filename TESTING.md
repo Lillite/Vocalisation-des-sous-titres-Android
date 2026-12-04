@@ -1,10 +1,10 @@
 # Validation et preuves
 
-[Accueil](README.md) · [Documentation](docs/README.md) · [Contribution](CONTRIBUTING.md) · [Notes 1.1.2](docs/releases/1.1.2.md) · [Historique détaillé antérieur](docs/historique/archives/verification-avant-1.0.0.md)
+[Accueil](README.md) · [Documentation](docs/README.md) · [Contribution](CONTRIBUTING.md) · [Notes 1.2.0](docs/releases/1.2.0.md) · [Historique détaillé antérieur](docs/historique/archives/verification-avant-1.0.0.md)
 
-## État de la 1.1.2
+## État de la 1.2.0
 
-Les sources déclarent **1.1.2 / code 26**, application `fr.soustitresvoix.player.translation`. La validation exige la campagne GitHub Actions sur l’APK release de test avant fusion, puis provenance, reconstruction, signature durable et contrôle public. Les résultats propres à cette distribution — commit, PR, runs, effectifs exécutés, empreintes et assets — sont à consulter dans le corps de la [release GitHub v1.1.2](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/tag/v1.1.2). Les [notes versionnées](docs/releases/1.1.2.md#validation-et-publication) distinguent les critères de livraison des contrôles locaux de préparation.
+Les sources déclarent **1.2.0 / code 27**, application `fr.soustitresvoix.player.translation`. La validation exige la campagne GitHub Actions sur l’APK release de test avant fusion, puis provenance, reconstruction, signature durable et contrôle public. Les résultats propres à cette distribution — commit, PR, runs, effectifs exécutés, empreintes et assets — sont à consulter dans le corps de la [release GitHub v1.2.0](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/tag/v1.2.0). Les [notes versionnées](docs/releases/1.2.0.md#validation-et-publication) distinguent les critères de livraison des contrôles locaux de préparation.
 
 Les contrôles locaux de préparation ne remplacent pas cette campagne. Une compilation de l’APK de tests ne prouve pas son exécution. Une inférence hôte ne démontre ni le calcul d’un GPU/NPU physique, ni la vitesse sur téléphone, ni la qualité linguistique. Une capture ne valide que l’état et la portion visibles ; TalkBack demande un essai réel distinct.
 
@@ -19,9 +19,10 @@ Les contrôles locaux de préparation ne remplacent pas cette campagne. Une comp
 | Android | minSdk 26, compileSdk/targetSdk 36, Build Tools 36.0.0 |
 | Natif | NDK 27.2.12479018 ; CMake 3.22.1 ; ARM64 et x86_64 |
 | Démonstration | FFmpeg hôte, génération déterministe depuis `examples/demonstration.srt` |
+| FFmpeg | 6.1.2, décodeurs LGPL seulement, bibliothèques statiques compilées par `tools/prepare-ffmpeg.py` avec le NDK épinglé ; `SUBTITLE_FFMPEG_ROOT` indique leur dossier et `verifyFfmpegLibraries` contrôle leur manifeste avant `preBuild` |
 | HTP | Assets de compilation vérifiés avant `preBuild`, préparés avec `tools/prepare-hexagon.py` et le SDK épinglé |
 
-Les versions effectives restent celles des fichiers Gradle et workflows du commit. Ne pas installer FFmpeg ni le SDK Hexagon sur le téléphone. Les modèles miniatures des tests de traduction ne sont pas des modèles de production ; les fixtures de traduction réservées à l’instrumentation restent dans l’APK de tests.
+Les versions effectives restent celles des fichiers Gradle et workflows du commit. Ne pas installer FFmpeg hôte, les sources FFmpeg ni le SDK Hexagon sur le téléphone : seuls les décodeurs compilés sont liés dans `libffmpegJNI.so`. Les modèles miniatures des tests de traduction ne sont pas des modèles de production ; les fixtures de traduction réservées à l’instrumentation restent dans l’APK de tests.
 
 ## Contrôles locaux
 
@@ -50,7 +51,7 @@ Pour le natif, utiliser `python3 tools/run-native-translation-tests.py --help`, 
 
 ## Tests Android avant chaque fusion
 
-Le workflow [Android — APK et tests avant fusion](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/workflows/android.yml) construit les APK de test et exécute JVM, lint et instrumentation avant toute fusion. Le changement final doit être testé sur son propre commit de proposition, avec inventaire source et XML frais rapprochés. L’inventaire source 1.1.2 attend **221 méthodes noyau, 718 JVM application et 122 Android**, soit **1 061 méthodes distinctes**. Cet effectif est une attente de couverture, pas une réussite d’exécution ; seuls les XML frais du passage final établissent les méthodes exécutées. Ne pas figer le nombre d’une ancienne version comme preuve actuelle.
+Le workflow [Android — APK et tests avant fusion](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/actions/workflows/android.yml) construit les APK de test et exécute JVM, lint et instrumentation avant toute fusion. Le changement final doit être testé sur son propre commit de proposition, avec inventaire source et XML frais rapprochés. L’inventaire source 1.2.0 attend **221 méthodes noyau, 720 JVM application et 125 Android**, soit **1 066 méthodes distinctes**. Cet effectif est une attente de couverture, pas une réussite d’exécution ; seuls les XML frais du passage final établissent les méthodes exécutées. Ne pas figer le nombre d’une ancienne version comme preuve actuelle.
 
 Les tests instrumentés doivent s’exécuter sur l’APK **release de test** sous Android 17/API 37, conformément au workflow. Pour une exécution locale sur appareil/émulateur disponible :
 
@@ -99,11 +100,11 @@ zipalign -c -P 16 -v 4 /chemin/externe/application.apk
 sha256sum /chemin/externe/application.apk
 ```
 
-Contrôler aussi manifeste compilé, `debuggable=false`, version 1.1.2/code 26/applicationId exact, absence du service vocal de fixture, bibliothèques et notices attendues. Ne jamais recréer une clé pour rendre une mise à jour artificiellement installable.
+Contrôler aussi manifeste compilé, `debuggable=false`, version 1.2.0/code 27/applicationId exact, absence du service vocal de fixture, bibliothèques et notices attendues. Ne jamais recréer une clé pour rendre une mise à jour artificiellement installable.
 
 ## Publication et contrôle indépendant
 
-Le [parcours de contribution](CONTRIBUTING.md#publier-un-apk-vérifié) précise le transport de l’APK signé déjà vérifié. Publier seulement la source validée de `main`, un tag réel `v1.1.2`, l’APK et `SHA256SUMS`. La 1.1.2 est destinée à une release stable, sans indicateur prerelease ; cela ne retire pas les limites expérimentales de certains backends.
+Le [parcours de contribution](CONTRIBUTING.md#publier-un-apk-vérifié) précise le transport de l’APK signé déjà vérifié. Publier seulement la source validée de `main`, un tag réel `v1.2.0`, l’APK et `SHA256SUMS`. La 1.2.0 est destinée à une release stable, sans indicateur prerelease ; cela ne retire pas les limites expérimentales de certains backends.
 
 Après publication, télécharger les fichiers publics et vérifier de nouveau taille, SHA-256, manifeste et certificat. Le corps de la release doit fournir PR, commits, runs, effectifs réellement exécutés, arbre/parents, empreintes et identifiants d’assets. L’existence d’un brouillon, d’un tag ou d’un lien ne suffit pas à annoncer la livraison.
 

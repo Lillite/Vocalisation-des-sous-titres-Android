@@ -100,6 +100,16 @@ val verifyHexagonAssets = tasks.register<Exec>("verifyHexagonAssets") {
     commandLine("python3", rootProject.file("tools/prepare-hexagon.py").absolutePath,
         "--verify-only", "--assets", hexagonAssets.get().absolutePath)
 }
+// FFmpeg decoders are built on the host by tools/prepare-ffmpeg.py and linked
+// statically into libffmpegJNI.so; nothing is downloaded on the phone.
+val ffmpegRoot = providers.environmentVariable("SUBTITLE_FFMPEG_ROOT")
+    .map { file(it) }.orElse(layout.buildDirectory.dir("generated/ffmpeg").map { it.asFile })
+val verifyFfmpegLibraries = tasks.register<Exec>("verifyFfmpegLibraries") {
+    inputs.dir(ffmpegRoot)
+    inputs.file(rootProject.file("tools/prepare-ffmpeg.py"))
+    commandLine("python3", rootProject.file("tools/prepare-ffmpeg.py").absolutePath,
+        "--verify-only", "--output", ffmpegRoot.get().absolutePath)
+}
 val localOcrCoordinate = "cz.adaptech.tesseract4android:tesseract4android:4.9.0"
 val localOcrArchive = configurations.create("localOcrArchive") {
     isCanBeConsumed = false
@@ -133,11 +143,14 @@ android {
         applicationId = "fr.soustitresvoix.player.translation"
         minSdk = 26
         targetSdk = 36
-        versionCode = 26
-        versionName = "1.1.2"
+        versionCode = 27
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
-        externalNativeBuild { cmake { arguments += "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON" } }
+        externalNativeBuild { cmake {
+            arguments += "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            arguments += "-DSUBTITLE_FFMPEG_ROOT=${ffmpegRoot.get().absolutePath}"
+        } }
     }
     externalNativeBuild {
         cmake {
@@ -190,6 +203,7 @@ tasks.named("preBuild") {
     dependsOn(generateDemo)
     dependsOn(generateDiagnosticModel)
     dependsOn(verifyHexagonAssets)
+    dependsOn(verifyFfmpegLibraries)
     dependsOn(verifyLocalOcr)
 }
 // AGP's legacy AndroidTest asset source set does not preserve a mapped task

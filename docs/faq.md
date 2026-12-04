@@ -70,6 +70,10 @@ Dans la plupart des cas, oui. Les erreurs fréquentes sont réparées sans perdr
 
 Les sous-titres texte intégrés aux vidéos, et les fichiers SRT, VTT, ASS et SSA. Les sous-titres en images des Blu-ray (PGS, VobSub) demandent une reconnaissance de texte sur le téléphone, puis votre relecture.
 
+### Quelles vidéos peut-on lire ?
+
+Les formats courants : MKV, MP4, WebM, AVI, MPEG-TS, entre autres. Quand le téléphone ne sait pas décoder une image ou un son, l’application utilise ses propres décodeurs, issus de FFmpeg. C’est le cas notamment de la vidéo H.264 10 bits (« Hi10P », fréquente dans les animes), de MPEG-2, VC-1, DivX ou Xvid, et des sons AC-3, E-AC-3, DTS ou TrueHD. Le changement est automatique et annoncé par un message. Ce décodage logiciel consomme plus de batterie ; sur un téléphone ancien, une vidéo très haute définition peut saccader. L’AV1 reste lu seulement si le téléphone le décode.
+
 ### Les sous-titres sont décalés. Que faire ?
 
 Utilisez **Paramètres → Synchronisation → Décalage, dérive et calibration des sous-titres**. Voir [Décaler les sous-titres](guide-utilisateur.md#décaler-les-sous-titres).

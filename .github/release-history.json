@@ -460,5 +460,17 @@
       "source_commit": "532a68c97c08b3e0e4425f868b2ff57560550bcb"
     }
   ],
-  "next_release": null
+  "next_release": {
+    "tag": "v1.2.0",
+    "title": "Sous-titres en voix 1.2.0 — Lecture des vidéos 10 bits et des codecs absents du téléphone",
+    "prerelease": false,
+    "latest": true,
+    "notes": "docs/releases/1.2.0.md",
+    "asset": {
+      "name": "SousTitresVoix-1.2.0.apk",
+      "version_name": "1.2.0",
+      "version_code": 27,
+      "application_id": "fr.soustitresvoix.player.translation"
+    }
+  }
 }

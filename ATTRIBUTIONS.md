@@ -22,6 +22,19 @@ Media3 et ses modules HLS/DASH/RTSP sont en version **1.11.1**, AndroidX Activit
 
 Depuis la 1.1.2, `MultiObjectPgsParser` est adapté du `PgsParser` de Media3 1.11.1 (The Android Open Source Project, licence Apache 2.0) : décodage RLE et conversion YCrCb repris, prise en charge de plusieurs objets par écran et de leur réutilisation ajoutée. La licence Apache 2.0 de Media3 embarquée avec ses bibliothèques s’applique à cette partie.
 
+## Décodage logiciel FFmpeg — 1.2.0
+
+| Composant | Version et origine | Licence |
+| --- | --- | --- |
+| [FFmpeg](https://ffmpeg.org/), auteurs et contributeurs FFmpeg | Archive source `6.1.2`, [ffmpeg-6.1.2.tar.xz](https://ffmpeg.org/releases/ffmpeg-6.1.2.tar.xz), SHA-256 `3b624649725ecdc565c903ca6643d41f33bd49239922e45c9b1442c63dca4e38` ; bibliothèques `libavcodec`, `libavutil`, `libswresample` et `libswscale` | [LGPL 2.1 ou ultérieure](app/src/main/assets/licenses/FFmpeg-6.1.2-LGPL-2.1.txt), [LICENSE.md de FFmpeg](app/src/main/assets/licenses/FFmpeg-6.1.2-LICENSE.md) |
+| Extension FFmpeg de [Media3](https://github.com/androidx/media/tree/1.11.1/libraries/decoder_ffmpeg), The Android Open Source Project | Code Java et JNI audio de Media3 1.11.1, copié sans changement de comportement dans `app/src/main/java/androidx/media3/decoder/ffmpeg/` et `app/src/main/cpp/ffmpeg/ffmpeg_jni.cc` | Apache 2.0, comme le reste de Media3 |
+
+FFmpeg est compilé par [l’outil de préparation](tools/prepare-ffmpeg.py) avec le NDK `27.2.12479018`, **sans** `--enable-gpl` ni `--enable-nonfree` : seules les parties LGPL sont utilisées. Les décodeurs inclus sont, pour la vidéo, H.264 (y compris 10 bits), HEVC, MPEG-1, MPEG-2, MPEG-4 Part 2 (DivX, Xvid), H.263, VC-1, WMV3, VP8, VP9 et Motion JPEG ; pour l’audio, AAC, MP3, MP1, MP2, AC-3, E-AC-3, TrueHD, MLP, DTS, Vorbis, Opus, AMR-NB, AMR-WB, FLAC, ALAC et PCM µ-law/A-law. Aucun encodeur, démultiplexeur, filtre ni accès réseau de FFmpeg n’est compilé.
+
+Les bibliothèques statiques de FFmpeg sont liées dans `libffmpegJNI.so`. Conformément à la LGPL, le code source complet de l’application est public, et l’outil de préparation permet de reconstruire l’APK avec une version modifiée de FFmpeg. Le décodeur vidéo `ffmpeg_video_jni.cc` et le moteur de rendu `FfmpegVideoRenderer.kt` sont propres à ce projet (licence MIT).
+
+Certains formats, notamment H.264, HEVC, AC-3, E-AC-3 et DTS, peuvent être couverts par des brevets dans certains pays. La licence de FFmpeg ne concède pas de licence de brevet ; l’application n’utilise ces décodeurs logiciels que lorsque ceux du téléphone ne peuvent pas lire la piste.
+
 ## Reconnaissance locale de texte — 1.1.0
 
 [Tesseract4Android 4.9.0](https://github.com/adaptech-cz/Tesseract4Android/tree/4.9.0) exécute le moteur OCR dans l’application. L’archive AAR est épinglée dans Gradle par version et SHA-256. Les notices conservées dans les assets identifient le code d’intégration et les bibliothèques natives de reconnaissance et de décodage. Les modèles entraînés importés restent soumis à leurs propres conditions. Le lecteur traite localement les images soumises à ce moteur.

@@ -348,6 +348,8 @@ if(SUBTITLE_HAS_HEXAGON)
 endif()
 
 if(ANDROID)
+    # Software video and audio decoding fallback (FFmpeg, LGPL decoders only).
+    add_subdirectory(ffmpeg)
     add_library(subtitle_model_probe SHARED model_probe_jni.cpp local_translation_jni.cpp)
     target_link_libraries(subtitle_model_probe PRIVATE model_probe_engine)
     # Android 15+ devices may use 16-KiB memory pages.
