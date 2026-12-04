@@ -30,7 +30,7 @@ Les pages courantes destinées au public sont le README, la [présentation](docs
 
 Conserver les commits et PR explicites ; ne pas réintroduire une ancienne implémentation en consolidant des branches. Ne pas déplacer un tag correct publié. Pour corriger un ancien nom, établir d’abord la correspondance avec sa source et ses APK, conserver les preuves puis créer le tag canonique approprié.
 
-Le manifeste [`.github/release-history.json`](.github/release-history.json) décrit l’historique et `next_release`. La 1.1.2 publiée y figure avec ses identifiants vérifiés ; `next_release` déclare la 1.2.0 (tag, `prerelease` et `latest`) jusqu’à sa publication, puis redevient `null`. Ne pas inventer d’identifiant GitHub, de run ni de SHA-256 inconnu. La synchronisation conserve la recommandation publiée existante avant la publication, puis vérifie la source sur `main` et les assets avant de l’actualiser.
+Le manifeste [`.github/release-history.json`](.github/release-history.json) décrit l’historique et `next_release`. La 1.2.0 publiée y figure avec ses identifiants vérifiés et `next_release` vaut `null` jusqu’à la préparation de la version suivante, qui déclare alors son tag, `prerelease` et `latest`. Ne pas inventer d’identifiant GitHub, de run ni de SHA-256 inconnu. La synchronisation conserve la recommandation publiée existante avant la publication, puis vérifie la source sur `main` et les assets avant de l’actualiser.
 
 ## Publier un APK vérifié
 
