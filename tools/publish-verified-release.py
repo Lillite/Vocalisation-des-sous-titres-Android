@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish only the signed 1.1.2 candidate already validated on main.
+"""Publish only the signed 1.2.0 candidate already validated on main.
 
 The temporary branch contains only bounded release data, never a signing key. This script
 does not compile or sign an APK, delete a release/tag, replace an asset, execute a
@@ -32,15 +32,15 @@ import zipfile
 
 
 REPOSITORY = "Lillite/Vocalisation-des-sous-titres-Android"
-BRANCH = "release-upload/v1.1.2"
-TAG = "v1.1.2"
-TITLE = 'Sous-titres en voix 1.1.2 — Aucune réplique perdue en silence'
+BRANCH = "release-upload/v1.2.0"
+TAG = "v1.2.0"
+TITLE = 'Sous-titres en voix 1.2.0 — Lecture des vidéos 10 bits et des codecs absents du téléphone'
 PRERELEASE = False
 APPLICATION_ID = "fr.soustitresvoix.player.translation"
-VERSION_NAME = "1.1.2"
-VERSION_CODE = "26"
+VERSION_NAME = "1.2.0"
+VERSION_CODE = "27"
 EXPECTED_SIGNER_SHA256 = "304a8f1ffe07b3e51ea6fecd5d507e33ed4785619503f03fdb7d1c7f81caad2d"
-APK_PATH = "release-upload/SousTitresVoix-1.1.2.apk"
+APK_PATH = "release-upload/SousTitresVoix-1.2.0.apk"
 NOTES_PATH = "release-upload/notes.md"
 METADATA_PATH = "release-upload/release.json"
 APK_PARTS_DIRECTORY = "release-upload/apk-parts"

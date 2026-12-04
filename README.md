@@ -4,7 +4,7 @@
 
 Sous-titres en voix s’adresse d’abord aux personnes aveugles, malvoyantes ou qui lisent difficilement les sous-titres : films et séries en langue étrangère, documentaires, panneaux et textes affichés à l’écran. Pendant que la vidéo joue, une voix de synthèse prononce chaque sous-titre. Si une phrase est longue, la vidéo attend la fin de la voix au lieu de couper la phrase.
 
-**Version actuelle : 1.1.2** · [Télécharger l’application](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/latest) · [Guide d’utilisation](docs/guide-utilisateur.md) · [Questions fréquentes](docs/faq.md) · [Présentation pour les associations](docs/presentation.md)
+**Version actuelle : 1.2.0** · [Télécharger l’application](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/latest) · [Guide d’utilisation](docs/guide-utilisateur.md) · [Questions fréquentes](docs/faq.md) · [Présentation pour les associations](docs/presentation.md)
 
 ## Ce que fait l’application
 
@@ -13,6 +13,7 @@ Sous-titres en voix s’adresse d’abord aux personnes aveugles, malvoyantes ou
 - **Elle peut traduire en français** les sous-titres d’une autre langue, sur le téléphone ou avec un service en ligne de votre choix, puis les lire.
 - **Elle utilise les voix déjà présentes sur votre téléphone**, ou toute voix Android que vous installez.
 - **Elle ouvre vos vidéos** depuis le téléphone, une carte SD, un lien internet ou un serveur de la maison. Elle accepte les sous-titres intégrés aux vidéos et les fichiers SRT, VTT et ASS.
+- **Elle lit aussi les vidéos que le téléphone ne sait pas décoder**, par exemple les animes en H.264 10 bits (« Hi10P ») ou un son AC-3 ou DTS : l’application passe alors toute seule à ses propres décodeurs, issus de FFmpeg.
 - **Elle se pilote avec des commandes claires** : quatre onglets, des boutons nommés, des réglages précis avec saisie au clavier et boutons Minimum et Maximum.
 
 ## Installer l’application
@@ -20,7 +21,7 @@ Sous-titres en voix s’adresse d’abord aux personnes aveugles, malvoyantes ou
 L’application ne passe pas par le Play Store. Elle s’installe à partir d’un fichier APK publié sur cette page GitHub.
 
 1. Sur votre téléphone Android (version 8 ou plus récente), ouvrez la page [Télécharger l’application](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/latest).
-2. Dans la liste « Assets », touchez **SousTitresVoix-1.1.2.apk** pour le télécharger.
+2. Dans la liste « Assets », touchez **SousTitresVoix-1.2.0.apk** pour le télécharger.
 3. Ouvrez le fichier téléchargé. Si Android le demande, autorisez votre navigateur ou votre gestionnaire de fichiers à installer des applications, puis touchez **Installer**.
 4. Ouvrez **Sous-titres en voix**.
 
@@ -55,7 +56,7 @@ Les tests automatiques vérifient notamment l’affichage en grande police et le
 - Sur certains flux en direct, la vérification « aucune réplique oubliée » n’est pas possible ; l’application l’indique.
 - La lecture en arrière-plan, écran éteint, n’est pas garantie.
 
-La liste complète et précise figure dans les [questions fréquentes](docs/faq.md) et les [notes de version](docs/releases/1.1.2.md#limites-restantes).
+La liste complète et précise figure dans les [questions fréquentes](docs/faq.md) et les [notes de version](docs/releases/1.2.0.md#limites-restantes).
 
 ## Donner votre avis ou signaler un problème
 

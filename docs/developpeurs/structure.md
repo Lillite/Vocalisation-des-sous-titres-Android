@@ -15,8 +15,8 @@ Cette carte décrit la version 1.1.2. Le nombre de lignes de chaque fichier est 
 │       ├── main/cpp/            Moteur natif : llama.cpp, JNI, OpenCL, Vulkan, Hexagon
 │       ├── main/res/            Ressources Android (chaînes, styles, icônes, catalogue vocal)
 │       ├── main/assets/         Licences tierces embarquées
-│       ├── test/                Tests JVM et Robolectric (718 méthodes) et leurs fixtures
-│       └── androidTest/         Tests instrumentés (122 méthodes) et service vocal de test
+│       ├── test/                Tests JVM et Robolectric (720 méthodes) et leurs fixtures
+│       └── androidTest/         Tests instrumentés (125 méthodes) et service vocal de test
 ├── core/                        Noyau Kotlin pur, sans Android (module :core, paquet fr.soustitresvoix.core)
 │   └── src/{main,test}/kotlin/  Logique déterministe testable sur JVM (221 méthodes de test)
 ├── docs/                        Documentation (utilisateurs, développeurs, versions, historique)
@@ -86,7 +86,8 @@ Cette carte décrit la version 1.1.2. Le nombre de lignes de chaque fichier est 
 | `PlaybackSession.kt` | Propriétaire de la lecture d’un média : Media3, narration, voix, horloge indexée (`driveIndexedCues`, `dispatchTimedAt`), fin de vidéo, déplacements, pistes, focus audio. Point d’entrée de la plupart des corrections de comportement. |
 | `PlaybackFeatures.kt` | Choix durables : séances, restauration, inventaire et bilan de vocalisation, rattrapage, synchronisation, préparation hors ligne. |
 | `PlaybackComponents.kt` | Racine de composition : fabriques du lecteur, de la narration et de la voix par session. |
-| `PlaybackBackend.kt`, `Media3PlaybackBackend.kt` | Abstraction du lecteur et implémentation Media3 (traitement audio du film, rendu vidéo). |
+| `PlaybackBackend.kt`, `Media3PlaybackBackend.kt` | Abstraction du lecteur et implémentation Media3 (traitement audio du film, rendu vidéo). Les moteurs de rendu FFmpeg sont placés après ceux du téléphone ; `setPlatformDecodersAvoided` écarte les décodeurs du téléphone après un échec. |
+| `FfmpegVideoRenderer.kt` | Décodeur vidéo FFmpeg (`SimpleDecoder`) et moteur de rendu Media3 (`DecoderVideoRenderer`) : conversion en YUV 4:2:0 8 bits et affichage YV12 sur la `Surface`. La bascule automatique est dans `PlaybackSession.retryWithSoftwareDecoder`. |
 | `PlayerPreferences.kt` | Préférences et `SavedMedia` ; clés et valeurs par défaut stables d’une version à l’autre ; `SETTINGS_KEYS` définit ce qu’une séance mémorise. |
 | `MediaSessionStore.kt`, `SessionRepairControls.kt` | Séances enregistrées (sans texte de sous-titres) et réparation d’un accès perdu. |
 | `NarrationJournalStore.kt` | Stockage durable du journal de narration. |
@@ -139,7 +140,8 @@ Cette carte décrit la version 1.1.2. Le nombre de lignes de chaque fichier est 
 | `LocalGgufLoad*.kt`, `LocalGgufMemoryTelemetry.kt`, `LocalGgufProgressMemory.kt`, `LocalGgufDiagnostic.kt`, `LocalGgufAttemptReport.kt`, `LocalPreparationGovernor.kt` | Chargement, mémoire, diagnostics bornés, garde thermique. |
 | `LocalGgufBenchmark*.kt`, `LocalGgufQualityCorpus.kt`, `LocalModelProbe.kt` | Bancs d’essai synthétiques et sondes. |
 | `HexagonRuntimeAssets.kt` | Installation des bibliothèques DSP Hexagon embarquées. |
-| `app/src/main/cpp/` | llama.cpp épinglé, JNI, chargeurs OpenCL/Vulkan/Hexagon facultatifs ; voir son [README](../../app/src/main/cpp/README.md). |
+| `app/src/main/cpp/` | llama.cpp épinglé, JNI, chargeurs OpenCL/Vulkan/Hexagon facultatifs ; voir son [README](../../app/src/main/cpp/README.md). Le sous-dossier `ffmpeg/` produit `libffmpegJNI.so` : JNI audio de Media3 (`ffmpeg_jni.cc`) et décodeur vidéo du projet (`ffmpeg_video_jni.cc`). |
+| `app/src/main/java/androidx/media3/decoder/ffmpeg/` | Extension FFmpeg audio de Media3 1.11.1 copiée telle quelle (Apache 2.0) : `FfmpegAudioRenderer`, `FfmpegAudioDecoder`, `FfmpegLibrary`. |
 
 ### Sources de médias
 
@@ -165,9 +167,9 @@ Cette carte décrit la version 1.1.2. Le nombre de lignes de chaque fichier est 
 | Emplacement | Contenu |
 | --- | --- |
 | `core/src/test/kotlin/…` | 221 méthodes JUnit 4 ; noyau seul, rapides. |
-| `app/src/test/java/…` | 718 méthodes JUnit 4 et Robolectric (SDK 36) ; vrais analyseurs Media3, session complète avec voix contrôlée. |
+| `app/src/test/java/…` | 720 méthodes JUnit 4 et Robolectric (SDK 36) ; vrais analyseurs Media3, session complète avec voix contrôlée. |
 | `app/src/test/resources/ssa`, `…/subrip` | Fixtures synthétiques ASS et MKV. |
-| `app/src/androidTest/java/…` | 122 méthodes instrumentées ; `FixtureSpeechService.java` fournit une voix de test déterministe. |
+| `app/src/androidTest/java/…` | 125 méthodes instrumentées ; `FixtureSpeechService.java` fournit une voix de test déterministe. |
 
 Voir [Tests, intégration continue et preuves](tests-et-ci.md).
 
@@ -177,6 +179,7 @@ Voir [Tests, intégration continue et preuves](tests-et-ci.md).
 | --- | --- |
 | `check-project.py` | Contrôles structurels : XML, version déclarée, absence de clé ou de TODO dans le code. |
 | `verify-test-results.py` | Vérifie les rapports JUnit XML frais contre l’inventaire des sources (`--expected-count`). |
+| `prepare-ffmpeg.py` | Téléchargement vérifié et compilation reproductible des décodeurs FFmpeg LGPL. |
 | `prepare-hexagon.py`, `test-hexagon-build.py` | Construction et vérification des assets DSP Hexagon. |
 | `prepare-ocr-test-model.py` | Modèle Tesseract de test. |
 | `run-native-translation-tests.py`, `test-native-translation-results.py` | Inférences natives réelles sur l’ordinateur avec modèles miniatures. |

@@ -38,6 +38,13 @@ interface PlaybackBackend {
     /** Read-only declarations. An unreported capability remains unknown. */
     fun diagnosticCapabilities(): List<CapabilityDiagnostic> = emptyList()
     fun decoderClassification(name: String): DecoderClassification? = null
+    /**
+     * Skips the phone's decoders for formats the bundled FFmpeg decoders handle,
+     * after a platform decoding failure. Takes effect at the next renderer selection.
+     */
+    fun setPlatformDecodersAvoided(video: Boolean, audio: Boolean) {}
+    /** True when FFmpeg can replace the phone's decoder for this sample format. */
+    fun softwareFallbackAvailable(format: Format): Boolean = false
     fun close()
 }
 

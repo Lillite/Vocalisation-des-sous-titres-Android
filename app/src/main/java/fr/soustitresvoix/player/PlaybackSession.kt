@@ -15,6 +15,7 @@ import android.os.SystemClock
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
@@ -24,6 +25,7 @@ import androidx.media3.common.text.Cue
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.util.Util
 import androidx.media3.exoplayer.DecoderReuseEvaluation
+import androidx.media3.exoplayer.ExoPlaybackException
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import fr.soustitresvoix.core.NarrationController
 import fr.soustitresvoix.core.NarrationMachine
@@ -100,6 +102,13 @@ class PlaybackSession(
     internal var imageViewport: Map<String, Any> = emptyMap()
     var onMediaAccessFailure: ((SavedMedia) -> Unit)? = null
     var onSessionRestored: (() -> Unit)? = null
+    /** Called when FFmpeg takes over the video; the view re-attaches its Surface. */
+    var onSoftwareVideoDecoder: (() -> Unit)? = null
+    // Platform decoders skipped for the current media after they failed.
+    private var softwareFallbackUri: String? = null
+    private var softwareFallbackVideo = false
+    private var softwareFallbackAudio = false
+    private var softwareVideoAnnounced = false
     private var timedCursorMs: Long? = null
     private var timingTrack: String? = null
     private var timedIndex: CueAheadIndex? = null
@@ -281,7 +290,10 @@ class PlaybackSession(
         handler.post(playbackTick)
         playback.addAnalyticsListener(object : AnalyticsListener {
             override fun onDroppedVideoFrames(eventTime: AnalyticsListener.EventTime, dropped: Int, elapsedMs: Long) { droppedFrames += dropped }
-            override fun onVideoDecoderInitialized(eventTime: AnalyticsListener.EventTime, name: String, timestampMs: Long, durationMs: Long) { videoDecoder = name }
+            override fun onVideoDecoderInitialized(eventTime: AnalyticsListener.EventTime, name: String, timestampMs: Long, durationMs: Long) {
+                videoDecoder = name
+                if (!closed && name.startsWith(FfmpegVideoSupport.DECODER_NAME_PREFIX)) softwareVideoDecoderStarted()
+            }
             override fun onVideoInputFormatChanged(eventTime: AnalyticsListener.EventTime, format: Format, decoderReuseEvaluation: DecoderReuseEvaluation?) {
                 if (!closed && diagnosticObserver.isCurrentMediaEvent(eventTime)) visual.onInputFormatChanged(format)
             }
@@ -357,6 +369,7 @@ class PlaybackSession(
                 onChanged()
             }
             override fun onPlayerError(error: PlaybackException) {
+                if (retryWithSoftwareDecoder(error)) return
                 deferredPlay = null
                 cancelIndexing()
                 translation.playbackInterrupted(); completionSequence++
@@ -403,6 +416,11 @@ class PlaybackSession(
         endDrainCursorMs = null; endDrainComplete = true; endCoverageReported = false; deferredPlay = null
         speech.clearOfflineSelection()
         val restored = features.opening(saved, restoreSession)
+        if (restored.uri != softwareFallbackUri) {
+            softwareFallbackUri = null; softwareFallbackVideo = false; softwareFallbackAudio = false
+            playback.setPlatformDecodersAvoided(video = false, audio = false)
+        }
+        softwareVideoAnnounced = false
         val savedUri = Uri.parse(restored.uri)
         val sourceUri = if (savedUri.scheme == RemoteMediaUris.DIRECT_SCHEME)
             runCatching { Uri.parse(RemoteConnectionStore(context).directUrl(savedUri)) }.getOrNull() else savedUri
@@ -1189,6 +1207,45 @@ class PlaybackSession(
         player.stop(); open(saved.copy(positionMs=position), restoreSession = true)
         onMessage("Sélection ${if(software) "logicielle prioritaire" else "normale"} demandée. Appuie sur Lire ; un décodeur absent n’est pas ajouté.",false)
     }
+    /**
+     * A phone decoder that fails on a format FFmpeg handles is skipped for this
+     * media: the session reopens at the same position through its restore path,
+     * as [retryDecoder] does, and resumes if playback was requested.
+     */
+    // Internal for the instrumented test that simulates a phone decoder failure.
+    internal fun retryWithSoftwareDecoder(error: PlaybackException): Boolean {
+        val saved = media ?: return false
+        if (closed || error.errorCode !in SOFTWARE_FALLBACK_ERRORS) return false
+        val failure = error as? ExoPlaybackException ?: return false
+        if (failure.type != ExoPlaybackException.TYPE_RENDERER) return false
+        if (failure.rendererName?.startsWith("Ffmpeg") == true) return false
+        val format = failure.rendererFormat ?: return false
+        val mime = format.sampleMimeType ?: return false
+        val video = MimeTypes.isVideo(mime)
+        if (!video && !MimeTypes.isAudio(mime)) return false
+        if (if (video) softwareFallbackVideo else softwareFallbackAudio) return false
+        if (!playback.softwareFallbackAvailable(format)) return false
+        val sameMedia = softwareFallbackUri == saved.uri
+        softwareFallbackUri = saved.uri
+        softwareFallbackVideo = (sameMedia && softwareFallbackVideo) || video
+        softwareFallbackAudio = (sameMedia && softwareFallbackAudio) || !video
+        playback.setPlatformDecodersAvoided(softwareFallbackVideo, softwareFallbackAudio)
+        val resume = machine.snapshot().wantsPlayback
+        val position = player.currentPosition.coerceAtLeast(0)
+        savePosition()
+        player.stop(); open(saved.copy(positionMs = position), restoreSession = true)
+        onMessage("Le décodeur ${if (video) "vidéo" else "audio"} du téléphone a échoué (${error.errorCodeName}) : passage au décodage logiciel FFmpeg pour cette vidéo.", false)
+        if (resume) play()
+        return true
+    }
+
+    private fun softwareVideoDecoderStarted() {
+        onSoftwareVideoDecoder?.invoke()
+        if (softwareVideoAnnounced) return
+        softwareVideoAnnounced = true
+        onMessage("Vidéo décodée par le logiciel FFmpeg : les corrections d’image ne s’appliquent pas et la batterie s’use plus vite.", false)
+    }
+
     fun attachSubtitle(path: String?, mime: String?) {
         val current = media ?: return
         open(current.copy(positionMs = player.currentPosition, subtitlePath = path, subtitleMime = mime), restoreSession = false)
@@ -1636,5 +1693,12 @@ class PlaybackSession(
         features.verifyNarrationEnd()
     }
 
-    private companion object { const val INDEX_BATCH = 128 }
+    private companion object {
+        const val INDEX_BATCH = 128
+        val SOFTWARE_FALLBACK_ERRORS = setOf(
+            PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
+            PlaybackException.ERROR_CODE_DECODING_FAILED,
+            PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES,
+            PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED)
+    }
 }

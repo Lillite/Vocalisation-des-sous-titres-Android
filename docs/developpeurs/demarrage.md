@@ -32,13 +32,14 @@ cd Vocalisation-des-sous-titres-Android
 
 ## Tâches générées avant chaque build
 
-`preBuild` dépend de quatre tâches (`app/build.gradle.kts`) :
+`preBuild` dépend de cinq tâches (`app/build.gradle.kts`) :
 
 | Tâche | Rôle | Dépendance externe |
 | --- | --- | --- |
 | `generateDemo` | Produit la vidéo de démonstration `raw/demonstration.mkv` depuis `examples/demonstration.srt`, de façon déterministe | FFmpeg sur l’ordinateur |
 | `generateDiagnosticModel` | Produit un GGUF miniature de diagnostic (`src/main/cpp/tests/make_tiny_gguf.py`) | Python |
 | `verifyHexagonAssets` | Vérifie les bibliothèques DSP Hexagon empaquetées comme assets | Assets préparés par `tools/prepare-hexagon.py` |
+| `verifyFfmpegLibraries` | Vérifie le manifeste des décodeurs FFmpeg statiques liés dans `libffmpegJNI.so` | Bibliothèques préparées par `tools/prepare-ffmpeg.py` |
 | `verifyLocalOcr` | Vérifie le SHA-256 de l’archive Tesseract4Android 4.9.0 | Téléchargement Gradle (JitPack) |
 
 Les tâches dont le nom contient `AndroidTest` dépendent en plus des modèles GGUF et OCR de test (`generateTranslation*TestModel`, `generateOcrTestModel`), réservés à l’APK de test.
@@ -57,13 +58,27 @@ export SUBTITLE_HEXAGON_ASSETS_ROOT="$HOME/.cache/soustitresvoix/hexagon-v1/asse
 
 Le script télécharge et vérifie le SDK et la révision épinglée de llama.cpp (plusieurs gigaoctets, compilation longue). Sans `SUBTITLE_HEXAGON_ASSETS_ROOT`, Gradle cherche les assets dans `app/build/generated/hexagon-assets`.
 
-**Développement sans Hexagon.** Pour compiler et lancer les tests JVM sans préparer ces assets, excluez les deux vérifications :
+### Décodeurs FFmpeg
+
+Depuis la 1.2.0, l’application embarque les décodeurs logiciels de FFmpeg 6.1.2 (parties LGPL seulement), liés statiquement dans `libffmpegJNI.so`. Pour une construction complète, comme en CI :
 
 ```sh
-gradle :core:test :app:testDebugUnitTest -x verifyHexagonAssets -x verifyLocalOcr
+python3 tools/prepare-ffmpeg.py \
+  --work "$HOME/.cache/soustitresvoix/ffmpeg-v1" \
+  --output "$HOME/.cache/soustitresvoix/ffmpeg-v1/out" \
+  --ndk "$ANDROID_HOME/ndk/27.2.12479018"
+export SUBTITLE_FFMPEG_ROOT="$HOME/.cache/soustitresvoix/ffmpeg-v1/out"
 ```
 
-Cette exclusion est réservée au développement local : un APK construit ainsi n’embarque pas le mode Hexagon et ne doit jamais être distribué. La CI construit toujours avec les assets vérifiés.
+Le script télécharge l’archive officielle `ffmpeg-6.1.2.tar.xz` (environ 10 Mo), vérifie sa taille et son SHA-256, puis compile `libavcodec`, `libavutil`, `libswresample` et `libswscale` pour ARM64 et x86_64 en quelques minutes. Il écrit `ffmpeg-manifest.json` avec l’empreinte de chaque fichier produit ; la compilation est reproductible à chemins identiques. Sans `SUBTITLE_FFMPEG_ROOT`, Gradle cherche les bibliothèques dans `app/build/generated/ffmpeg`, et CMake refuse de configurer si elles manquent. Pour ajouter un décodeur, modifiez `VIDEO_DECODERS` ou `AUDIO_DECODERS` dans le script, la correspondance MIME de `FfmpegVideoSupport` si c’est une vidéo, le test `nativeLibraryContainsEveryPinnedDecoder` et [ATTRIBUTIONS.md](../../ATTRIBUTIONS.md). N’activez jamais `--enable-gpl` ni `--enable-nonfree` : la licence de l’APK en dépend.
+
+**Développement sans Hexagon ni FFmpeg.** Pour compiler et lancer les tests JVM sans préparer ces dépendances natives, excluez les vérifications :
+
+```sh
+gradle :core:test :app:testDebugUnitTest -x verifyHexagonAssets -x verifyFfmpegLibraries -x verifyLocalOcr
+```
+
+Cette exclusion est réservée au développement local : elle ne permet pas de construire un APK complet, qui ne doit jamais être distribué sans ces composants. La CI construit toujours avec les assets et bibliothèques vérifiés.
 
 ## Compiler et tester
 
@@ -110,6 +125,7 @@ python3 tools/test-hexagon-build.py
 | `JAVA_HOME_17_X64`, `JAVA_HOME_21_X64` | JDK utilisés par les toolchains Gradle |
 | `ANDROID_HOME` | SDK Android |
 | `SUBTITLE_HEXAGON_ASSETS_ROOT` | Dossier des assets Hexagon vérifiés |
+| `SUBTITLE_FFMPEG_ROOT` | Dossier `<abi>/include` et `<abi>/lib` des décodeurs FFmpeg vérifiés |
 | `SUBTITRES_SIGNING_PROPERTIES` | Chemin, **hors du dépôt**, d’un fichier `storeFile`, `storePassword`, `keyAlias`, `keyPassword` ; active la signature release (`PKCS12`). Gradle refuse un fichier ou une clé situés dans le dépôt |
 | `-PverifyRelease=true` | Teste la variante release au lieu de debug |
 

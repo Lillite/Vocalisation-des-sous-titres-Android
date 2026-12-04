@@ -1,4 +1,4 @@
-# Guide d’utilisation — version 1.1.2
+# Guide d’utilisation — version 1.2.0
 
 [Accueil du projet](../README.md) · [Questions fréquentes](faq.md) · [Présentation](presentation.md) · [Toute la documentation](README.md)
 
@@ -25,7 +25,7 @@ Ce guide explique comment utiliser Sous-titres en voix, étape par étape. Chaqu
 
 L’application fonctionne sur Android 8 ou plus récent. Elle est publiée sur la [page des versions](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/releases/latest).
 
-1. Sur le téléphone, ouvrez la page des versions et téléchargez le fichier **SousTitresVoix-1.1.2.apk**, dans la liste « Assets ».
+1. Sur le téléphone, ouvrez la page des versions et téléchargez le fichier **SousTitresVoix-1.2.0.apk**, dans la liste « Assets ».
 2. Ouvrez le fichier. Si Android affiche « Pour votre sécurité, votre téléphone n’est pas autorisé à installer des applications inconnues », touchez **Paramètres**, activez l’autorisation pour l’application qui ouvre le fichier, puis revenez en arrière.
 3. Touchez **Installer**, puis **Ouvrir**.
 
@@ -178,6 +178,7 @@ Les réglages s’appliquent immédiatement. **Fermer** les garde ; **Annuler mo
 - **La vidéo attend une traduction** : vérifiez la connexion ou le service choisi. L’application attend plutôt que de sauter une réplique.
 - **Le fichier n’est plus accessible** : la carte SD a peut-être été retirée ou le fichier déplacé ; utilisez le parcours de réparation.
 - **Sous-titres en images** : préparez-les avec la reconnaissance de texte, ou ajoutez un fichier de sous-titres texte.
+- **« Lecture impossible » ou vidéo qui ne s’affiche pas** : depuis la 1.2.0, si le téléphone ne sait pas décoder l’image ou le son, l’application passe d’elle-même au décodage logiciel FFmpeg et l’annonce par un message ; la lecture reprend au même endroit. Ce mode consomme davantage de batterie et les corrections d’image (contraste, luminosité) ne s’y appliquent pas. Un message d’erreur reste possible pour un format non pris en charge, comme l’AV1 sur un téléphone qui ne le décode pas, ou un fichier endommagé.
 - **Vidéo sur internet sans vérification complète** : certains flux ne le permettent pas ; voir [les sources réseau](sources-medias.md#lecture-indexation-et-vocalisation).
 
 Si le problème persiste, écrivez à **retired_vanilla783@simplelogin.com** ou [signalez-le](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose) en indiquant la version, votre téléphone, la voix utilisée et les étapes. N’envoyez jamais de vidéo personnelle ni de mot de passe.

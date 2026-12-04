@@ -39,7 +39,7 @@ L’application s’installe à partir d’un fichier APK, hors Play Store, sur 
 
 ## État du projet et limites
 
-L’application est en version stable 1.1.2. Chaque version est vérifiée par plus de mille tests automatiques avant sa publication. Elle n’a pas encore été évaluée à grande échelle par des utilisateurs aveugles avec TalkBack : **les retours des associations et de leurs membres sont attendus avec intérêt.**
+L’application est en version stable 1.2.0. Chaque version est vérifiée par plus de mille tests automatiques avant sa publication. Elle n’a pas encore été évaluée à grande échelle par des utilisateurs aveugles avec TalkBack : **les retours des associations et de leurs membres sont attendus avec intérêt.**
 
 Elle ne lit pas les vidéos protégées des plateformes de streaming, ne fournit pas d’audiodescription de l’image, et la lecture en arrière-plan écran éteint n’est pas garantie. Les [questions fréquentes](faq.md) détaillent ces limites.
 

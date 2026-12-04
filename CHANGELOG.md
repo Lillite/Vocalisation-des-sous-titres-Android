@@ -4,6 +4,15 @@
 
 Ce journal résume les changements de chaque version, de la plus récente à la plus ancienne. Pour utiliser l’application, commencez par le [guide d’utilisation](docs/guide-utilisateur.md) ; chaque version renvoie à ses notes détaillées.
 
+## 1.2.0 — lecture des vidéos 10 bits et des codecs absents du téléphone
+
+- Décodeurs logiciels FFmpeg 6.1.2 (parties LGPL seulement) intégrés à l’application. Un format que le téléphone ne sait pas décoder, comme le H.264 10 bits « Hi10P », est lu directement par FFmpeg.
+- Si le décodeur du téléphone échoue pendant la lecture, la vidéo est rouverte au même endroit avec FFmpeg, une seule fois par type de piste, et la lecture reprend ; un message l’annonce.
+- Vidéo : H.264, HEVC, MPEG-1, MPEG-2, MPEG-4 Part 2 (DivX, Xvid), H.263, VC-1, VP8, VP9, Motion JPEG. Son : AAC, MP3, AC-3, E-AC-3, TrueHD, DTS, Vorbis, Opus, FLAC, ALAC, AMR et PCM µ-law/A-law.
+- Nouveaux tests : vidéo synthétique H.264 High 10 avec son AC-3 lue sur l’émulateur, bascule simulée d’un décodeur du téléphone vers FFmpeg, règles de bascule sur la JVM.
+
+[Notes 1.2.0, fonctionnement et limites](docs/releases/1.2.0.md)
+
 ## 1.1.2 — aucune réplique perdue en silence
 
 - Réparation sans perte des SRT et WebVTT avant Media3 : lignes vides dans une réplique (MKV convertis depuis l’ASS), séparateur oublié, mots entre chevrons, minutages avec point ou sans espaces, blocs vides.

@@ -27,12 +27,14 @@ with zipfile.ZipFile(sys.argv[1]) as archive, tempfile.TemporaryDirectory() as w
         assert archive.getinfo(name).file_size <= maximum, f'Oversized DSP asset: {name}'
         (asset_root / 'hexagon' / Path(name).name).write_bytes(archive.read(name))
     hexagon.verify_assets(asset_root)
-    for name in ('llama-cpp-MIT.txt', 'hexagon-tools-NOTICE.txt'):
+    for name in ('llama-cpp-MIT.txt', 'hexagon-tools-NOTICE.txt', 'FFmpeg-6.1.2-LGPL-2.1.txt', 'FFmpeg-6.1.2-LICENSE.md'):
         assert 'assets/licenses/' + name in archive.namelist(), f'Missing third-party attribution: {name}'
     print('PASS five genuine Hexagon DSP ELF32 assets, pinned manifest and content integrity')
     libraries = [name for name in archive.namelist() if re.fullmatch(r'lib/[^/]+/[^/]+\.so', name)]
     required = {f'lib/{abi}/libsubtitle_model_probe.so' for abi in ('arm64-v8a', 'x86_64')}
     assert required.issubset(libraries), 'Both tested diagnostic native ABIs must be packaged'
+    ffmpeg = {f'lib/{abi}/libffmpegJNI.so' for abi in ('arm64-v8a', 'x86_64')}
+    assert ffmpeg.issubset(libraries), 'The FFmpeg software decoders must be packaged for both ABIs'
     assert {name.split('/')[1] for name in libraries} == {'arm64-v8a', 'x86_64'}
     assert all(Path(name).name != 'libOpenCL.so' for name in libraries), 'Do not bundle a vendor OpenCL driver'
     assert all(Path(name).name != 'libvulkan.so' for name in libraries), 'Do not bundle a vendor Vulkan loader'
@@ -63,6 +65,16 @@ with zipfile.ZipFile(sys.argv[1]) as archive, tempfile.TemporaryDirectory() as w
             assert not vulkan_symbols, f'Vulkan forwarding must stay private and have no unresolved loader APIs: {name}'
             print(f'PASS OpenCL API wrappers absent from exported/unresolved dynamic symbols: {name}')
             print(f'PASS Vulkan API wrappers absent from exported/unresolved dynamic symbols: {name}')
+        if Path(name).name == 'libffmpegJNI.so':
+            symbols = subprocess.run([str(readelf), '--dyn-syms', '-W', str(local)],
+                                     check=True, text=True, capture_output=True)
+            exported = [line.split()[7] for line in symbols.stdout.splitlines()
+                        if len(line.split()) >= 8 and line.split()[6] != 'UND' and line.split()[4] == 'GLOBAL']
+            leaked = [symbol for symbol in exported if re.match(r'(av|sws|swr|ff)_', symbol)]
+            assert not leaked, f'FFmpeg symbols must stay private to libffmpegJNI.so: {leaked[:5]}'
+            assert 'JNI_OnLoad' in exported, f'Missing JNI entry point: {name}'
+            assert 'libavcodec.so' not in needed and 'libavutil.so' not in needed, f'FFmpeg must be linked statically: {name}'
+            print(f'PASS FFmpeg linked statically with private symbols: {name}')
         print(f'PASS native ELF LOAD alignment >= 16 KiB: {name}')
         print(f'PASS vendor OpenCL absent from mandatory ELF dependencies: {name}')
         print(f'PASS Vulkan loader absent from mandatory ELF dependencies: {name}')

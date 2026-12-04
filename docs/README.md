@@ -1,8 +1,8 @@
 # Documentation de Sous-titres en voix
 
-[Accueil du projet](../README.md) · [Journal des changements](../CHANGELOG.md) · [Notes de la version 1.1.2](releases/1.1.2.md) · [Signaler un problème](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose)
+[Accueil du projet](../README.md) · [Journal des changements](../CHANGELOG.md) · [Notes de la version 1.2.0](releases/1.2.0.md) · [Signaler un problème](https://github.com/Lillite/Vocalisation-des-sous-titres-Android/issues/new/choose)
 
-Cette page rassemble toute la documentation, classée selon ce que vous cherchez. Elle décrit la **version 1.1.2**.
+Cette page rassemble toute la documentation, classée selon ce que vous cherchez. Elle décrit la **version 1.2.0**.
 
 ## Utiliser l’application
 
@@ -41,6 +41,7 @@ Chaque note de version décrit les changements et les vérifications propres à 
 
 | Version | Périmètre des notes |
 | --- | --- |
+| [1.2.0](releases/1.2.0.md) | Décodage logiciel FFmpeg : vidéos H.264 10 bits, MPEG-2, VC-1, sons AC-3, DTS et TrueHD, avec bascule automatique |
 | [1.1.2](releases/1.1.2.md) | Réparation sans perte des SRT/WebVTT, contrôle VTT/ASS, file vocale conservée, bilan des exclusions et OCR PGS de chaque objet |
 | [1.1.1](releases/1.1.1.md) | Démarrage dès le premier segment WebVTT fini validé, contrôle de la plage vérifiée et conservation des occurrences réseau |
 | [1.1.0](releases/1.1.0.md) | Lecture intégrale vérifiée, bilan et rattrapage, explorateur et historique réseau ; preuves de la distribution conservées |
