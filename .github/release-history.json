@@ -445,7 +445,7 @@
       "tag": "v1.1.2",
       "title": "Sous-titres en voix 1.1.2 — Aucune réplique perdue en silence",
       "prerelease": false,
-      "latest": true,
+      "latest": false,
       "notes": "docs/releases/1.1.2.md",
       "asset": {
         "name": "SousTitresVoix-1.1.2.apk",
@@ -458,19 +458,25 @@
       },
       "id": 465554725,
       "source_commit": "532a68c97c08b3e0e4425f868b2ff57560550bcb"
+    },
+    {
+      "tag": "v1.2.0",
+      "title": "Sous-titres en voix 1.2.0 — Lecture des vidéos 10 bits et des codecs absents du téléphone",
+      "prerelease": false,
+      "latest": true,
+      "notes": "docs/releases/1.2.0.md",
+      "asset": {
+        "name": "SousTitresVoix-1.2.0.apk",
+        "version_name": "1.2.0",
+        "version_code": 27,
+        "application_id": "fr.soustitresvoix.player.translation",
+        "id": 830471566,
+        "size": 115248936,
+        "sha256": "e413ff757824de6ca0f21f2bccb069557916063dddfc92d6534adb9004b198e0"
+      },
+      "id": 468694782,
+      "source_commit": "d3e56670f220b4d980ad22b1c8f72b7d26739d3f"
     }
   ],
-  "next_release": {
-    "tag": "v1.2.0",
-    "title": "Sous-titres en voix 1.2.0 — Lecture des vidéos 10 bits et des codecs absents du téléphone",
-    "prerelease": false,
-    "latest": true,
-    "notes": "docs/releases/1.2.0.md",
-    "asset": {
-      "name": "SousTitresVoix-1.2.0.apk",
-      "version_name": "1.2.0",
-      "version_code": 27,
-      "application_id": "fr.soustitresvoix.player.translation"
-    }
-  }
+  "next_release": null
 }
